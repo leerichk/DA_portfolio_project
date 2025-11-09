@@ -2,7 +2,7 @@
 
 ## Introduction
 ### **Background :** 
-Brike is an inclusive bike-share program with two main customer segments: casual riders (single/day passes) and annual members. Financial analysis has revealed that annual members are significantly more profitable than casual riders. The marketing strategy is shifting from general awareness to a more targeted approach. The Director of Marketing believes the key to future growth is not just acquiring new customers, but converting the existing base of casual riders (who are already familiar with the service) into annual members.
+Divvy is an inclusive bike-share program with two main customer segments: casual riders (single/day passes) and annual members. Financial analysis has revealed that annual members are significantly more profitable than casual riders. The marketing strategy is shifting from general awareness to a more targeted approach. The Director of Marketing believes the key to future growth is not just acquiring new customers, but converting the existing base of casual riders (who are already familiar with the service) into annual members.
 
 ### **Questions** : 
 
