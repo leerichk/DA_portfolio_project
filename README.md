@@ -17,3 +17,12 @@ Divvy is an inclusive bike-share system with two main customer segments: casual 
 ### **KPIs :**
 - Occasional user to member conversion rate.
 - Total number (and growth) of annual members.
+
+## Data Source
+**Dataset :** Divvy_Trips_2020_Q1
+
+**Source :** [Divvy Data](https://divvybikes.com/system-data)
+
+**License :** [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement)
+
+
