@@ -1,4 +1,4 @@
-# Project 1 : Divvy Trip Data Analysis
+# Project 1 : Divvy Trips Data Analysis
 
 ## Introduction
 ### **Background :** 
