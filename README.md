@@ -14,7 +14,7 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
 - Understand the differences in behavior and usage patterns between casual users and annual members by analyzing historical data.
 - Maximize the total number of annual members to increase overall profitability and ensure long-term growth.
 
-## 2. Prepare — Data Collection and Cleaning
+## 2. PREPARE — Data Collection and Cleaning
 ### **Data Source**
 **Dataset :** 202301-divvy-tripdata, 202302-divvy-tripdata, 202303-divvy-tripdata, 202304-divvy-tripdata, 202305-divvy-tripdata, 202306-divvy-tripdata, 202307-divvy-tripdata, 202308-divvy-tripdata, 202309-divvy-tripdata, 202310-divvy-tripdata, 202311-divvy-tripdata, 202312-divvy-tripdata
 
@@ -22,8 +22,20 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
 
 **License :** [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement)
 
-**Data Structure: ** key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
+**Data Structure :** 
+- key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
+- Data type overview: text, datetime, double
 
+**Data Cleaning Steps:**
+Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YY-MM_divvy_trips", such as 202301_divvy_trips.
+```sql
+# Check if ride_id is duplicated; if so, delete the duplicate
+SELECT ride_id, COUNT(*)
+FROM 202301_divvy_trips
+GROUP BY ride_id
+HAVING COUNT(ride_id) > 1;
 
+# 
+```
 
 
