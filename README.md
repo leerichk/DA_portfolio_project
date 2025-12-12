@@ -89,35 +89,51 @@ SELECT
     MONTH(started_at) AS Month,
     member_casual as User_type,
     AVG(ride_length) AS Avg_ride_length
-FROM project.divvy_trips_2020_q4_cleaned
+FROM 2023_divvy_trips_cleaned
 GROUP BY Month, member_casual
 ORDER BY Month, member_casual;
 ```
-[2023_avg_ride_length.csv](https://github.com/user-attachments/files/24128705/2023_avg_ride_length.csv)
-Month,User_type,Avg_ride_length
-1,casual,13.6268
-1,member,10.1858
-2,casual,16.0974
-2,member,10.6031
-3,casual,15.3697
-3,member,10.3570
-4,casual,20.7799
-4,member,11.6678
-5,casual,22.3572
-5,member,12.7114
-6,casual,21.9566
-6,member,12.9380
-7,casual,23.0673
-7,member,13.3064
-8,casual,22.1490
-8,member,13.2258
-9,casual,21.4080
-9,member,12.6149
-10,casual,19.1859
-10,member,11.5399
-11,casual,15.9494
-11,member,10.9161
-12,casual,14.6935
-12,member,10.7767
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a5e76de1-673e-4e31-83f0-9d7245585b88" />
+
+```sql
+# Calculate the monthly usage for each user type and the weekday
+# Select the Mode weekday for each month
+SELECT
+    t.month,
+    t.member_casual,
+    t.weekday AS mode_weekday,
+    t.day_count
+FROM (
+    SELECT
+        MONTH(started_at) AS month,
+        member_casual,
+        WEEKDAY(started_at) AS weekday,
+        COUNT(*) AS day_count,
+        ROW_NUMBER() OVER ( # Use Window Function to find the weekday with the most count
+            PARTITION BY MONTH(started_at), member_casual
+            ORDER BY COUNT(*) DESC
+        ) AS rn
+    FROM 2023_divvy_trips_cleaned
+    GROUP BY # Count the number of times per weekday
+        MONTH(started_at),
+        member_casual,
+        WEEKDAY(started_at)
+) AS t
+WHERE t.rn = 1 # Filter out the most count
+ORDER BY t.member_casual, t.month;
+```
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/65e7b387-f33a-44b5-8753-dd9539f1cf82" />
+
+```sql
+# Calculate monthly ride count for casual riders and members
+SELECT 
+	MONTH(started_at) AS Month,
+    member_casual AS User_type,
+    COUNT(*) AS ride_count
+FROM 2023_divvy_trips_cleaned
+GROUP BY Month, member_casual
+ORDER BY Month, member_casual;
+```
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/ec48967e-0517-4798-a244-50b9a70d24c8" />
 
 
