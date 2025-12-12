@@ -34,8 +34,64 @@ SELECT ride_id, COUNT(*)
 FROM 202301_divvy_trips
 GROUP BY ride_id
 HAVING COUNT(ride_id) > 1;
+# No duplicates found
 
-# 
+# Create a new table with column ride_id and day_of_week
+CREATE TABLE 2023_01_divvy_trips_cleaned AS
+SELECT 
+    *,
+    TIMESTAMPDIFF(MINUTE, started_at, ended_at) AS ride_length, # Calculate the ride length
+    DAYOFWEEK(started_at) AS day_of_week # Calculate the day of week
+FROM 2023_01_divvy_trips
+ORDER BY started_at;
+
+# Filtered out invalid rides where ride_length <= 1min and >= 24hrs (1440mins) and remove these data
+SELECT *
+FROM 202301_divvy_trips_cleaned
+WHERE ride_length <= 1 AND ride_length >= 1440;
+
+DELETE FROM 202301_divvy_trips_cleaned
+WHERE ride_length <= 1 AND ride_length >= 1440;
+
+# Repeat the steps on each table data
+# Combine 12 months of data into one table
+CREATE TABLE 2023_divvy_trips_cleaned AS
+SELECT * FROM 202301_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202302_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202303_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202304_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202305_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202306_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202307_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202308_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202309_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202310_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202311_divvy_trips_cleaned
+UNION ALL
+SELECT * FROM 202312_divvy_trips_cleaned;
+# 5449,379 rows and 15 columns
+```
+The data will then undergo further processing, and a brief overview of the information will be provided.
+
+```sql
+# Calculate the average ride length on each month for casual riders and members
+SELECT 
+    MONTH(started_at) AS Month,
+    member_casual as User_type,
+    AVG(ride_length) AS Avg_ride_length
+FROM project.divvy_trips_2020_q4_cleaned
+GROUP BY Month, member_casual
+ORDER BY Month, member_casual;
 ```
 
 
