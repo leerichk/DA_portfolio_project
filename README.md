@@ -98,7 +98,7 @@ ORDER BY started_at;
 
 # Step 3: Check if ride_id is duplicated; if so, delete the duplicate
 SELECT ride_id, COUNT(*)
-FROM 2023_divvy_trips_cleaned
+FROM 2023_divvy_trips_cleaned 5449379
 GROUP BY ride_id
 HAVING COUNT(ride_id) > 1;
 # No duplicates found
@@ -117,11 +117,11 @@ WHERE ride_length <= 1 OR ride_length >= 1440;
 SELECT COUNT(*) 
 FROM 2023_divvy_trips_cleaned
 WHERE start_station_name IS NULL OR end_station_name IS NULL;
+# 1,280,658 records found, 23.5% of records were missing station name
 ```
 
 ## 4. ANALYZE
 Cleaned data will undergo a simple processing in SQL to have a brief overview.
-
 ```sql
 # Calculate the average ride length by month and user type
 SELECT 
