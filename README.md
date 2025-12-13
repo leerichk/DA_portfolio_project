@@ -1,6 +1,6 @@
 # Project 1 : Divvy Trips Data Analysis
 
-## 1. ASK - Define the Problem
+## 1. ASK
 ### **Background :** 
 Divvy is a bike-share system with two main customer segments: casual riders and annual members. Financial analysis shows that annual pass holders are significantly more profitable than temporary users. Marketing strategies are shifting from general advertising to more targeted approaches. Marketing managers firmly believe that the key to future growth lies not only in acquiring new customers but, more importantly, in converting existing casual users (who are already familiar with the service) into annual members.
 
@@ -14,11 +14,43 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
 - Understand the differences in behavior and usage patterns between casual users and annual members by analyzing historical data.
 - Maximize the total number of annual members to increase overall profitability and ensure long-term growth.
 
-## 2. PREPARE — Data Collection and Cleaning
+## 2. PREPARE
 ### **Data Source**
-**Dataset :** 202301-divvy-tripdata, 202302-divvy-tripdata, 202303-divvy-tripdata, 202304-divvy-tripdata, 202305-divvy-tripdata, 202306-divvy-tripdata, 202307-divvy-tripdata, 202308-divvy-tripdata, 202309-divvy-tripdata, 202310-divvy-tripdata, 202311-divvy-tripdata, 202312-divvy-tripdata
+**Dataset :** 
+```
+project/
+│
+├── raw_data/
+│   └── 202301-divvy-tripdata.csv
+│   └── 202302-divvy-tripdata.csv
+│   └── 202303-divvy-tripdata.csv
+│   └── 202304-divvy-tripdata.csv
+│   └── 202305-divvy-tripdata.csv
+│   └── 202306-divvy-tripdata.csv
+│   └── 202307-divvy-tripdata.csv
+│   └── 202308-divvy-tripdata.csv
+│   └── 202309-divvy-tripdata.csv
+│   └── 202310-divvy-tripdata.csv
+│   └── 202311-divvy-tripdata.csv
+│   └── 202312-divvy-tripdata.csv
+│
+├── clean_data/
+│   └── 202301_divvy_trips_cleaned.csv
+│   └── 202302_divvy_trips_cleaned.csv
+│   └── 202303_divvy_trips_cleaned.csv
+│   └── 202304_divvy_trips_cleaned.csv
+│   └── 202305_divvy_trips_cleaned.csv
+│   └── 202306_divvy_trips_cleaned.csv
+│   └── 202307_divvy_trips_cleaned.csv
+│   └── 202308_divvy_trips_cleaned.csv
+│   └── 202309_divvy_trips_cleaned.csv
+│   └── 202310_divvy_trips_cleaned.csv
+│   └── 202311_divvy_trips_cleaned.csv
+│   └── 202312_divvy_trips_cleaned.csv
+│   └── 2023_divvy_trips_cleaned.csv
+```
 
-**Source :** [Divvy Data](https://divvybikes.com/system-data)
+**Source :** [Divvy Data](https://divvybikes.com/system-data) / [Divvy trip history data](https://divvy-tripdata.s3.amazonaws.com/index.html)
 
 **License :** [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement)
 
@@ -26,6 +58,7 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
 - key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
 - Data type overview: text, datetime, double
 
+## 3. PROCESS
 **Data Cleaning Steps:**
 Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YY-MM_divvy_trips", such as 202301_divvy_trips.
 ```sql
@@ -80,11 +113,14 @@ SELECT * FROM 202311_divvy_trips_cleaned
 UNION ALL
 SELECT * FROM 202312_divvy_trips_cleaned;
 # 5449,379 rows and 15 columns
+# columns ride_length (bigint) and day_of_week (int) added
 ```
-The data will then undergo further processing, and a brief overview of the information will be provided.
+
+## 4. ANALYZE
+Cleaned data will undergo a simple processing in SQL to have a brief overview.
 
 ```sql
-# Calculate the average ride length on each month for casual riders and members
+# Calculate the average ride length by month and user type
 SELECT 
     MONTH(started_at) AS Month,
     member_casual as User_type,
@@ -93,21 +129,22 @@ FROM 2023_divvy_trips_cleaned
 GROUP BY Month, member_casual
 ORDER BY Month, member_casual;
 ```
-<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a5e76de1-673e-4e31-83f0-9d7245585b88" />
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a5e76de1-673e-4e31-83f0-9d7245585b88" /> \
+Overall, casual riders consistently take longer trips than members, with ride lengths peaking during the summer for both user types.
 
 ```sql
-# Calculate the monthly usage for each user type and the weekday
+# Calculate for each month and user type, the most frequent weekday (mode_weekday) with the highest ride count
 # Select the Mode weekday for each month
 SELECT
     t.month,
     t.member_casual,
-    t.weekday AS mode_weekday,
+    t.day_of_week AS mode_weekday,
     t.day_count
 FROM (
     SELECT
         MONTH(started_at) AS month,
         member_casual,
-        WEEKDAY(started_at) AS weekday,
+        day_of_week
         COUNT(*) AS day_count,
         ROW_NUMBER() OVER ( # Use Window Function to find the weekday with the most count
             PARTITION BY MONTH(started_at), member_casual
@@ -117,15 +154,17 @@ FROM (
     GROUP BY # Count the number of times per weekday
         MONTH(started_at),
         member_casual,
-        WEEKDAY(started_at)
+        day_of_week
 ) AS t
 WHERE t.rn = 1 # Filter out the most count
 ORDER BY t.member_casual, t.month;
 ```
-<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/65e7b387-f33a-44b5-8753-dd9539f1cf82" />
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/4ae54071-d034-47c0-8f33-d80a7accff83" /> \
+It indicates that casual riders most often ride on weekends, while members’ peak riding days are mostly weekdays, reflecting commuting behavior.
+
 
 ```sql
-# Calculate monthly ride count for casual riders and members
+# Calculate the monthly ride counts by user type
 SELECT 
 	MONTH(started_at) AS Month,
     member_casual AS User_type,
@@ -134,6 +173,20 @@ FROM 2023_divvy_trips_cleaned
 GROUP BY Month, member_casual
 ORDER BY Month, member_casual;
 ```
-<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/ec48967e-0517-4798-a244-50b9a70d24c8" />
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/ec48967e-0517-4798-a244-50b9a70d24c8" /> \
+Members consistently taking more rides than casual riders across all months. Ride activity for both groups peaks in summer (June–August) and declines during winter months, indicating strong seasonality.
 
+```sql
+# Calculate weekly ride count for user type
+SELECT 
+	day_of_week,
+    member_casual,
+    COUNT(*) AS ride_count
+FROM 2023_divvy_trips_cleaned
+GROUP BY day_of_week, member_casual
+ORDER BY day_of_week, member_casual;
+```
+<img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a2ecd294-4a0e-432e-92a6-8f7106f3b1c6" /> \
+Members having higher ride counts on every day. Casual rides peak on weekends, while member rides are more evenly distributed and slightly higher on weekdays, suggesting commuting-related usage.  
+You may also view the R Markdown for a further analyze report. 
 
