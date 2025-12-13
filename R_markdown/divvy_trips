@@ -1,0 +1,73 @@
+---
+title: "Data Analysis of Divvy Trips in 2023"
+author: "Eric Lee"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+library(tidyverse)
+library(lubridate)
+library(janitor)
+library(DBI)
+library(RMySQL)
+library(skimr)
+```
+
+
+# 1. Introduction
+This report analyzes Divvy's Trip data for 2023 to understand user behavior and usage patterns.
+
+
+# 2. Data Preparation
+```{r}
+con <- dbConnect(
+  RMySQL::MySQL(),
+  dbname = "project",
+  host = "localhost",
+  user = "root",
+  password = "my5Ql133"
+)
+
+df <- read_csv("2023_divvy_trips_cleaned.csv")
+```
+
+
+# 3. Process
+The data has been pre-processed in SQL. All trips shorter than 60 seconds (which could be spurious starts or users attempting to re-park their bikes for safety) and trips longer than 24 hours are removed.
+
+```{r}
+# Convert the day of week in text format and Calculate the month
+df$weekday <- wday(df$started_at, label = TRUE, week_start = 1)
+df$month <- month(df$started_at, label = TRUE)
+```
+
+
+# 4. Analyze
+```{r}
+# Calculate the average and median of ride length
+df %>%
+  group_by(member_casual) %>%
+  summarise(
+    mean_ride = mean(ride_length),
+    median_ride = median(ride_length)
+  )
+
+# Calculate the ride count by weekday
+df %>%
+  group_by(member_casual, weekday) %>%
+  summarise(rides = n())
+
+# Calculate the monthly ride count
+df %>%
+  group_by(member_casual, month) %>%
+  summarise(rides = n())
+
+# Calculate the mode of weekday
+df %>%
+  group_by(member_casual, weekday) %>%
+  summarise(count = n()) %>%
+  group_by(member_casual) %>%
+  slice_max(count)
+```
