@@ -71,3 +71,4 @@ df %>%
   group_by(member_casual) %>%
   slice_max(count)
 ```
+```
