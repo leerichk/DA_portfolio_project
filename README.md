@@ -188,5 +188,5 @@ ORDER BY day_of_week, member_casual;
 ```
 <img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a2ecd294-4a0e-432e-92a6-8f7106f3b1c6" /> \
 Members having higher ride counts on every day. Casual rides peak on weekends, while member rides are more evenly distributed and slightly higher on weekdays, suggesting commuting-related usage.  
-You may also view the R Markdown for a further analyze report. 
+You may also view the [R Markdown]() for a further analyze report. 
 
