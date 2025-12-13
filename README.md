@@ -1,119 +1,122 @@
-# Project 1 : Divvy Trips Data Analysis
+# Project 1: Divvy Trips Data Analysis
 
 ## 1. ASK
 ### **Background :** 
 Divvy is a bike-share system with two main customer segments: casual riders and annual members. Financial analysis shows that annual pass holders are significantly more profitable than casual riders. Marketing strategies are shifting from general advertising to more targeted approaches. Marketing managers believe that the key to future growth lies not only in acquiring new customers but, more importantly, in converting existing casual riders (who are already familiar with the service) into annual members.
 
 ### **Questions :**
-- How do casual users and annual members differ in their use of the bike share service?
-- What are the main motivations that lead casual users to purchase an annual subscription?
+- How do ride frequency and duration distributions differ between annual members and casual riders?
+- How does seasonality and day-of-week usage vary between the two user groups?
+- Can we infer different usage purposes (e.g., commuting vs. leisure) based on peak ride times?
 - How can digital media be most effectively leveraged to influence the conversion of these casual users?
 
 ### **Objectives :**
-- Develop and implement new, targeted marketing strategies aimed at converting casual users into annual members.
-- Understand the differences in behavior and usage patterns between casual users and annual members by analyzing historical data.
-- Maximize the total number of annual members to increase overall profitability and ensure long-term growth.
+- Analysis Goals:
+  - Understand the differences in behaviour and usage patterns between casual users and annual members by analysing historical data.
+- Business Goals:
+  - Develop and implement new, targeted marketing strategies aimed at converting casual users into annual members.
+  - Maximise the total number of annual members to increase overall profitability and ensure long-term growth.
 
 ## 2. PREPARE
-### **Data Source**
 **Dataset :** 
 ```
 project/
 │
-├── raw_data/
-│   └── 202301-divvy-tripdata.csv
-│   └── 202302-divvy-tripdata.csv
-│   └── 202303-divvy-tripdata.csv
-│   └── 202304-divvy-tripdata.csv
-│   └── 202305-divvy-tripdata.csv
-│   └── 202306-divvy-tripdata.csv
-│   └── 202307-divvy-tripdata.csv
-│   └── 202308-divvy-tripdata.csv
-│   └── 202309-divvy-tripdata.csv
-│   └── 202310-divvy-tripdata.csv
-│   └── 202311-divvy-tripdata.csv
-│   └── 202312-divvy-tripdata.csv
-│
-├── clean_data/
-│   └── 202301_divvy_trips_cleaned.csv
-│   └── 202302_divvy_trips_cleaned.csv
-│   └── 202303_divvy_trips_cleaned.csv
-│   └── 202304_divvy_trips_cleaned.csv
-│   └── 202305_divvy_trips_cleaned.csv
-│   └── 202306_divvy_trips_cleaned.csv
-│   └── 202307_divvy_trips_cleaned.csv
-│   └── 202308_divvy_trips_cleaned.csv
-│   └── 202309_divvy_trips_cleaned.csv
-│   └── 202310_divvy_trips_cleaned.csv
-│   └── 202311_divvy_trips_cleaned.csv
-│   └── 202312_divvy_trips_cleaned.csv
-│   └── 2023_divvy_trips_cleaned.csv
+└── raw_data/
+   └── 202301-divvy-tripdata.csv
+   └── 202302-divvy-tripdata.csv
+   └── 202303-divvy-tripdata.csv
+   └── 202304-divvy-tripdata.csv
+   └── 202305-divvy-tripdata.csv
+   └── 202306-divvy-tripdata.csv
+   └── 202307-divvy-tripdata.csv
+   └── 202308-divvy-tripdata.csv
+   └── 202309-divvy-tripdata.csv
+   └── 202310-divvy-tripdata.csv
+   └── 202311-divvy-tripdata.csv
+   └── 202312-divvy-tripdata.csv
 ```
 
-**Source :** [Divvy Data](https://divvybikes.com/system-data) / [Divvy trip history data](https://divvy-tripdata.s3.amazonaws.com/index.html)
+### **Data Source:**
+**Source:** [Divvy Data](https://divvybikes.com/system-data) / [Divvy trip history data](https://divvy-tripdata.s3.amazonaws.com/index.html)
 
-**License :** [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement)
+**Provider:** The data is first-party data made available by operated by Lyft Bikes and Scooters, LLC
 
-**Data Structure :** 
+**Scope:** Jan 2023 - Dec 2023 (12 months)
+
+**License:** [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement)
+
+
+
+**Data Structure:** 
 - key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
 - Data type overview: text, datetime, double
 
+### **Limitations:**
+- We cannot track individual user behaviour over time (e.g., we cannot see if a specific casual rider upgraded to a member), as there are no unique User IDs in the dataset. We can only analyse aggregate behavioural trends.
+- The dataset lacks pricing information, so we will focus on ride behaviour instead of financial profit. In other words, it is hard to conclude anything related to financials.
+
 ## 3. PROCESS
 **Data Cleaning Steps:**
-Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YY-MM_divvy_trips", such as 202301_divvy_trips.
+Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YYMM_divvy_trips", such as 202301_divvy_trips.
 ```sql
-# Check if ride_id is duplicated; if so, delete the duplicate
+# Step 1: Combine all raw monthly tables into one Master Table first
+CREATE TABLE 2023_divvy_trips AS
+SELECT * FROM 202301-divvy-tripdata
+UNION ALL
+SELECT * FROM 202302-divvy-tripdata
+UNION ALL
+SELECT * FROM 202303-divvy-tripdata
+UNION ALL
+SELECT * FROM 202304_divvy-tripdata
+UNION ALL
+SELECT * FROM 202305_divvy-tripdata
+UNION ALL
+SELECT * FROM 202306_divvy-tripdata
+UNION ALL
+SELECT * FROM 202307_divvy-tripdata
+UNION ALL
+SELECT * FROM 202308_divvy-tripdata
+UNION ALL
+SELECT * FROM 202309_divvy-tripdata
+UNION ALL
+SELECT * FROM 202310_divvy-tripdata
+UNION ALL
+SELECT * FROM 202311_divvy-tripdata
+UNION ALL
+SELECT * FROM 202312_divvy-tripdata;
+# 5,712,887 rows and 13 columns
+
+# Step 2: Create the Cleaned Table with calculations
+CREATE TABLE 2023_divvy_trips_cleaned AS
+SELECT 
+    *,
+    TIMESTAMPDIFF(MINUTE, started_at, ended_at) AS ride_length, # Calculate the ride length
+    DAYOFWEEK(started_at) AS day_of_week # Calculate the day of week (1 = Sunday)
+FROM 2023_divvy_trips
+ORDER BY started_at;
+
+# Step 3: Check if ride_id is duplicated; if so, delete the duplicate
 SELECT ride_id, COUNT(*)
-FROM 202301_divvy_trips
+FROM 2023_divvy_trips_cleaned
 GROUP BY ride_id
 HAVING COUNT(ride_id) > 1;
 # No duplicates found
 
-# Create a new table with column ride_id and day_of_week
-CREATE TABLE 2023_01_divvy_trips_cleaned AS
-SELECT 
-    *,
-    TIMESTAMPDIFF(MINUTE, started_at, ended_at) AS ride_length, # Calculate the ride length
-    DAYOFWEEK(started_at) AS day_of_week # Calculate the day of week
-FROM 2023_01_divvy_trips
-ORDER BY started_at;
 
-# Filtered out invalid rides where ride_length <= 1min and >= 24hrs (1440mins) and remove these data
+# Step 4: Filtered out invalid rides where ride_length <= 1min and >= 24hrs (1440mins) and remove these data
 SELECT *
-FROM 202301_divvy_trips_cleaned
-WHERE ride_length <= 1 AND ride_length >= 1440;
+FROM 2023_divvy_trips_cleaned
+WHERE ride_length <= 1 OR ride_length >= 1440;
 
-DELETE FROM 202301_divvy_trips_cleaned
-WHERE ride_length <= 1 AND ride_length >= 1440;
+DELETE FROM 2023_divvy_trips_cleaned
+WHERE ride_length <= 1 OR ride_length >= 1440;
+# 263,508 results removed
 
-# Repeat the steps on each table data
-# Combine 12 months of data into one table
-CREATE TABLE 2023_divvy_trips_cleaned AS
-SELECT * FROM 202301_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202302_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202303_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202304_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202305_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202306_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202307_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202308_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202309_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202310_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202311_divvy_trips_cleaned
-UNION ALL
-SELECT * FROM 202312_divvy_trips_cleaned;
-# 5449,379 rows and 15 columns
-# columns ride_length (bigint) and day_of_week (int) added
+# Step 5: Check for NULLs to understand data quality
+SELECT COUNT(*) 
+FROM 2023_divvy_trips_cleaned
+WHERE start_station_name IS NULL OR end_station_name IS NULL;
 ```
 
 ## 4. ANALYZE
