@@ -68,23 +68,23 @@ SELECT * FROM 202302-divvy-tripdata
 UNION ALL
 SELECT * FROM 202303-divvy-tripdata
 UNION ALL
-SELECT * FROM 202304_divvy-tripdata
+SELECT * FROM 202304-divvy-tripdata
 UNION ALL
-SELECT * FROM 202305_divvy-tripdata
+SELECT * FROM 202305-divvy-tripdata
 UNION ALL
-SELECT * FROM 202306_divvy-tripdata
+SELECT * FROM 202306-divvy-tripdata
 UNION ALL
-SELECT * FROM 202307_divvy-tripdata
+SELECT * FROM 202307-divvy-tripdata
 UNION ALL
-SELECT * FROM 202308_divvy-tripdata
+SELECT * FROM 202308-divvy-tripdata
 UNION ALL
-SELECT * FROM 202309_divvy-tripdata
+SELECT * FROM 202309-divvy-tripdata
 UNION ALL
-SELECT * FROM 202310_divvy-tripdata
+SELECT * FROM 202310-divvy-tripdata
 UNION ALL
-SELECT * FROM 202311_divvy-tripdata
+SELECT * FROM 202311-divvy-tripdata
 UNION ALL
-SELECT * FROM 202312_divvy-tripdata;
+SELECT * FROM 202312-divvy-tripdata;
 # 5,712,887 rows and 13 columns
 
 # Step 2: Create the Cleaned Table with calculations
@@ -92,13 +92,13 @@ CREATE TABLE 2023_divvy_trips_cleaned AS
 SELECT 
     *,
     TIMESTAMPDIFF(MINUTE, started_at, ended_at) AS ride_length, # Calculate the ride length
-    DAYOFWEEK(started_at) AS day_of_week # Calculate the day of week (1 = Sunday)
+    DAYOFWEEK(started_at) AS day_of_week # Calculate the day of week (Note: 1 = Sunday)
 FROM 2023_divvy_trips
 ORDER BY started_at;
 
 # Step 3: Check if ride_id is duplicated; if so, delete the duplicate
 SELECT ride_id, COUNT(*)
-FROM 2023_divvy_trips_cleaned 5449379
+FROM 2023_divvy_trips_cleaned
 GROUP BY ride_id
 HAVING COUNT(ride_id) > 1;
 # No duplicates found
@@ -117,7 +117,8 @@ WHERE ride_length <= 1 OR ride_length >= 1440;
 SELECT COUNT(*) 
 FROM 2023_divvy_trips_cleaned
 WHERE start_station_name IS NULL OR end_station_name IS NULL;
-# 1,280,658 records found, about 23.5% of records were missing station name
+# 1,280,658 records found, about 23.5% of the records were missing the station name
+# Since these records still contain valid data for time, date, and user-type analysis, I decided to keep them in the dataset.
 ```
 
 ## 4. ANALYZE
