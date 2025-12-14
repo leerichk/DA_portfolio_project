@@ -117,7 +117,7 @@ WHERE ride_length <= 1 OR ride_length >= 1440;
 SELECT COUNT(*) 
 FROM 2023_divvy_trips_cleaned
 WHERE start_station_name IS NULL OR end_station_name IS NULL;
-# 1,280,658 records found, 23.5% of records were missing station name
+# 1,280,658 records found, about 23.5% of records were missing station name
 ```
 
 ## 4. ANALYZE
