@@ -134,7 +134,7 @@ GROUP BY Month, member_casual
 ORDER BY Month, member_casual;
 ```
 <img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a5e76de1-673e-4e31-83f0-9d7245585b88" /> \
-Overall, casual riders consistently take longer trips than members, with ride lengths peaking during the summer for both user types.
+Overall, casual riders tend to take longer trips compared to members. This suggests that casual riders are gaining more time value per ride. This supports the hypothesis that they are exploring or engaging in leisure riding. In addition, the peak in ride lengths occurs during the summer for both user types.
 
 ```sql
 # Calculate for each month and user type, the most frequent weekday (mode_weekday) with the highest ride count
@@ -148,7 +148,7 @@ FROM (
     SELECT
         MONTH(started_at) AS month,
         member_casual,
-        day_of_week
+        day_of_week,
         COUNT(*) AS day_count,
         ROW_NUMBER() OVER ( # Use Window Function to find the weekday with the most count
             PARTITION BY MONTH(started_at), member_casual
@@ -164,7 +164,7 @@ WHERE t.rn = 1 # Filter out the most count
 ORDER BY t.member_casual, t.month;
 ```
 <img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/4ae54071-d034-47c0-8f33-d80a7accff83" /> \
-It indicates that casual riders most often ride on weekends, while members’ peak riding days are mostly weekdays, reflecting commuting behavior.
+It indicates that casual riders most often ride on weekends, while members’ peak riding days are mostly weekdays, reflecting commuting behaviour.
 
 
 ```sql
@@ -178,7 +178,7 @@ GROUP BY Month, member_casual
 ORDER BY Month, member_casual;
 ```
 <img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/ec48967e-0517-4798-a244-50b9a70d24c8" /> \
-Members consistently taking more rides than casual riders across all months. Ride activity for both groups peaks in summer (June–August) and declines during winter months, indicating strong seasonality.
+Members consistently take more rides than casual riders across all months. Ride activity for both groups peaks in summer (June–August) and declines during winter months, indicating strong seasonality. Marketing campaigns should launch in May/June (before the peak season) to attract non-members before their peak riding period.
 
 ```sql
 # Calculate weekly ride count for user type
@@ -191,6 +191,6 @@ GROUP BY day_of_week, member_casual
 ORDER BY day_of_week, member_casual;
 ```
 <img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a2ecd294-4a0e-432e-92a6-8f7106f3b1c6" /> \
-Members having higher ride counts on every day. Casual rides peak on weekends, while member rides are more evenly distributed and slightly higher on weekdays, suggesting commuting-related usage.  
-You may also view the [R Markdown](R_markdown) for a further analyze report. 
+Members have higher ride counts on every day. Casual rides peak on weekends, while member rides are more evenly distributed and slightly higher on weekdays, suggesting commuting-related usage. It shows that members are the steady revenue drivers, while casual riders are the primary driver of peak demand.
+You may also view the [R Markdown](R_markdown) for further analysis of the report. 
 
