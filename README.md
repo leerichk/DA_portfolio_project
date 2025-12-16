@@ -1,4 +1,4 @@
-# 
+# Project 1: Divvy Trips Data Analysis
 ## Project Overview
 **Divvy** operates a bike-share program in Chicago. The company has two user segments: **Casual Riders** (pay-per-ride) and **Annual Members** (subscription).
 
