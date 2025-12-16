@@ -6,7 +6,7 @@ output: html_document
 
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 library(tidyverse)
 library(lubridate)
 library(janitor)
@@ -50,25 +50,43 @@ df %>%
   summarise(
     mean_ride = mean(ride_length),
     median_ride = median(ride_length)
-  )
+  ) %>%
+print(n = Inf)
+```
+The average ride length for casual riders is 20 mins, which is longer than the 12 mins for members. Additionally, the median ride length for casual riders is 12 mins, which is also longer than the 8 mins for members.
 
+```{r}
 # Calculate the ride count by weekday
 df %>%
   group_by(member_casual, weekday) %>%
   summarise(rides = n())
 
-# Calculate the monthly ride count
-df %>%
-  group_by(member_casual, month) %>%
-  summarise(rides = n())
-
-# Calculate the mode of weekday
+# Find out the mode of weekday
 df %>%
   group_by(member_casual, weekday) %>%
   summarise(count = n()) %>%
   group_by(member_casual) %>%
   slice_max(count)
+```
+Most casual riders prefer to ride on weekends, particularly on Saturday, with a total of 392,622 rides. On the other hand, most members prefer to ride on Thursday, with a total of 559,914 rides.
 
+```{r}
+# Calculate the monthly ride count
+df %>%
+  group_by(member_casual, month) %>%
+  summarise(rides = n())
+
+# Find out the mode of month
+df %>%
+  group_by(member_casual, month) %>%
+  summarise(count = n()) %>%
+  group_by(member_casual) %>%
+  slice_max(count)
+```
+During the summer, both casual riders and members experienced their peak ride count. Casual riders logged 316,754 rides in July, while members recorded 440,303 rides in August.
+
+
+```{r}
 # Find out the top 5 start stations
 df %>%
   filter(!is.na(start_station_name)) %>%
@@ -77,7 +95,10 @@ df %>%
   group_by(member_casual) %>%
   arrange(desc(rides)) %>%
   slice_head(n = 5)
+```
+Most casual riders begin their journey from Streeter Dr and Grand Ave, while most members start from Kingsbury St and Kinzie St.
 
+```{r}
 # Find out the top 5 end stations
 df %>%
   filter(!is.na(end_station_name)) %>%
@@ -87,7 +108,7 @@ df %>%
   arrange(desc(rides)) %>%
   slice_head(n = 5)  
 ```
-
+Most casual riders conclude their ride at Streeter Dr and Grand Ave, while most members finish at Clinton St and Washington Blvd.
 
 # 4. Visualizations
 ## 4.1 Ride count by weekday
@@ -98,6 +119,7 @@ df %>%
   ggplot(aes(weekday, rides, fill = member_casual)) +
   geom_col(position = "dodge") +
   scale_y_continuous(
+    labels = scales::comma,
     breaks = seq(0, 600000, 50000)
     )+
   labs(
@@ -115,6 +137,7 @@ df %>%
   ggplot(aes(month, rides, fill = member_casual)) +
   geom_col(position = "dodge") +
   scale_y_continuous(
+    labels = scales::comma,
     breaks = seq(0, 450000, 50000)
     )+
   labs(
@@ -131,6 +154,7 @@ df %>%
   ggplot(aes(weekday, avg_ride_length, color = member_casual, group = member_casual)) +
   geom_line(size = 1) +
   scale_y_continuous(
+    labels = scales::comma,
     breaks = seq(0, 25, 1)
   )+
   labs(
@@ -148,6 +172,7 @@ df %>%
   ggplot(aes(month, avg_ride_length, color = member_casual, group = member_casual)) +
   geom_line(size = 1) +
   scale_y_continuous(
+    labels = scales::comma,
     breaks = seq(0, 25, 1)
   )+
   labs(
@@ -165,10 +190,14 @@ group_by(hour, member_casual) %>%
 summarise(rides = n()) %>%
 ggplot(aes(hour, rides, color = member_casual)) +
 geom_line(size=1) +
+geom_vline(xintercept = 8, color = "#639C6C",size = 0.5) +
+geom_vline(xintercept = 17, color = "#639C6C",size = 0.5) +
 scale_y_continuous(
+  labels = scales::comma,
   breaks = seq(0, 400000, by = 50000)
   )+
 scale_x_continuous(
+  labels = scales::comma,
   breaks = seq(0, 24, 1)
   )+
 labs(
@@ -177,26 +206,98 @@ labs(
   y = "Rides")
 ```
 
+## 4.6 Top 5 popular stations
+```{r}
+top_start <- df %>%
+  filter(!is.na(start_station_name)) %>%
+  group_by(member_casual, start_station_name) %>%
+  summarise(rides = n(), .groups = "drop") %>%
+  group_by(member_casual) %>%
+  arrange(desc(rides)) %>%
+  slice_head(n = 5) %>%
+  mutate(type = "Start Station")
+
+top_end <- df %>%
+  filter(!is.na(end_station_name)) %>%
+  group_by(member_casual, end_station_name) %>%
+  summarise(rides = n(), .groups = "drop") %>%
+  group_by(member_casual) %>%
+  arrange(desc(rides)) %>%
+  slice_head(n = 5) %>%
+  rename(start_station_name = end_station_name) %>%
+  mutate(type = "End Station")
+
+
+top_stations <- bind_rows(top_start, top_end)
+
+ggplot(
+  top_stations %>% filter(member_casual == "casual"),
+  aes(
+    x = reorder(start_station_name, rides),
+    y = rides,
+    fill = type
+  )
+) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Top 5 Start and End Stations — Casual Riders",
+    x = "Station",
+    y = "Number of Rides",
+    fill = "Station Type"
+  )
+
+ggplot(
+  top_start %>% filter(member_casual == "member"),
+  aes(x = reorder(start_station_name, rides), y = rides)
+) +
+  geom_col(fill = "steelblue", width = 0.5) +
+  coord_flip() +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Top 5 Start Stations — Members",
+    x = "Station",
+    y = "Number of Rides"
+  )
+
+ggplot(
+  top_end %>% filter(member_casual == "member"),
+  aes(x = reorder(start_station_name, rides), y = rides)
+) +
+  geom_col(fill = "#c28768", width = 0.5) +
+  scale_y_continuous(
+    labels = scales::comma,
+  breaks = seq(0, 25000, by = 5000)
+  )+
+  coord_flip() +
+  labs(
+    title = "Top 5 End Stations — Members",
+    x = "Station",
+    y = "Number of Rides"
+  )
+
+```
 
 # 5. Key Insights
 - Members generally ride more frequently but shorter trips.
 - Causal riders tend to ride longer trips, especially on weekends.
 - The busiest months are typically summer. July is the month with the most casual riders, while August is the month with the most members.
-- Members have strong commuting patterns, peaking at 8 AM and 5 PM.
+- Members’ commuting patterns peak at 8 am and 5 pm, with a preference for stations in business districts.
 - Casual riders peak during afternoons and weekends, suggesting leisure usage.
 
 
 # 6. Conclusion
-  From the results, members prefer efficiency and routine. Their usage peaks aligning with work/school hours. Also, they ride more frequently but take shorter rides. This suggests they are using bikes for specific errands where speed is priortized over sightseeing. On the other hand, casual riders seem to be explorers. Their uasge peaks during afternoon and weekends, indicating they are using bikes for fun, or tourism rather than commuting. Without the pressure of getting to work, they are likely enjoying the rides, or riding with groups. Both of them have huge usage in the Summer, which correlates with peak vacation time. Therefore, members use the system as a transportation tool, while casual riders use it as a leisure activity.
+  From the results, members prefer efficiency and routine. Their usage peaks aligning with work/school hours. Also, they ride more frequently but take shorter rides. This suggests they are using bikes for specific errands where speed is prioritized over sightseeing. On the other hand, casual riders seem to be explorers. Their usage peaks during the afternoon and weekends, indicating they are using bikes for fun or tourism rather than commuting. Without the pressure of getting to work, they are likely enjoying the rides or riding with groups. Both of them have huge usage in the summer, which correlates with peak vacation time. Therefore, members use the system as a transportation tool, while casual riders use it as a leisure activity.
 
-  Based on the behavioral differences, the motivation to upgrade is likely triggered when a casual riders's needs shift from leisure to utility.
+  Based on the behavioral differences, the motivation to upgrade is likely triggered when a casual rider’s needs shift from leisure to utility.
 
-  First, if a casual rider begins to use the bike more frequently, the "pay-per_ride" cost quickly exceeds the cost of an annual membership. Second, casual riders often have to interact with payment portals for every ride. An annual membership offers a "grab-and-go" experience. They may consider purchase a subscription because of the "frictionless convenience". The motivation here is saving time, not just money. Third, a casual rider may go to work/school by bike once. If they realize it is faster or more enjoyable than public transport or driving, this specific experience is the strongest trigger for conversion.
+  First, if a casual rider begins to use the bike more frequently, the “pay-per-ride" cost quickly exceeds the cost of an annual membership. Second, casual riders often have to interact with payment portals for every ride. An annual membership offers a "grab-and-go" experience. They may consider purchasing a subscription because of the "frictionless convenience". The motivation here is saving time, not just money. Third, a casual rider may go to work/school by bike once. If they realize it is faster or more enjoyable than public transport or driving, this specific experience is the strongest trigger for conversion.
   
-  To achieve the business of converting casual riders into members. Marketing should focus on the utility of the bike, and there are two strategy.
+  To achieve the business of converting casual riders into members. Marketing should focus on the utility of the bike, and there are two strategies.
   
-  1. Targeting strategy. Since casuals peaks on weekends, use advertisments near popular bike paths or parks on Saturdays and Sundays, for example, Streeter Dr & Grand Ave. It Directly reaching a target audience in a specific geographic location can effectively improve conversion rates. Launching the most aggressive promotion in late July is another suggestion. As casual riders hit their usage peak, push the message that "August is for commuting," transitioning them into the Member peak season.
+  1. Targeting strategy. Since casuals peak on weekends, place advertisements near popular bike stations on Saturdays and Sundays, for example, Streeter Dr & Grand Ave, where the top 5 popular places are near the tourist attraction. It directly reaching a target audience in a specific geographic location can effectively improve conversion rates. Launching the most aggressive promotion in late July is another suggestion. As casual riders hit their usage peak, push the message that "August is for commuting," transitioning them into the Member peak season.
   
-  2. Content strategy. Let's assume casual riders already know that cycling is fun; however, they don't realize how practical cycling to work is. Creative media can be used to demonstrate that cycling is several times faster than getting stuck in traffic at 5 PM.
+  2. Content strategy. Let's assume casual riders already know that cycling is fun; however, they don't realize how practical cycling to work is. Creative media can be used to demonstrate that cycling is several times faster than getting stuck in traffic at 5 p.m. In addition, a summer offer can be promoted in mid-July. Hook them when their usage is highest, then use social media in August to convert them to members in preparation for the start of the school year in September or work season.
 
   To conclude, in order to convert casual riders into members, marketing should emphasize the bike’s utility. Strategies include targeting ads near bike paths on weekends and promoting cycling as a practical commuting option.
