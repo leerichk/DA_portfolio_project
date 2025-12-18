@@ -2,7 +2,7 @@
 
 ## 1. ASK
 ### **Background :** 
-Divvy is a bike-share system with two main customer segments: casual riders and annual members. Financial analysis shows that annual pass holders are significantly more profitable than casual riders. Marketing strategies are shifting from general advertising to more targeted approaches. Marketing managers believe that the key to future growth lies not only in acquiring new customers but, more importantly, in converting existing casual riders (who are already familiar with the service) into annual members.
+Divvy is a bike-share system with two main customer segments: casual riders and annual members. Financial analysis shows that annual memberships are significantly more profitable than casual riders. Marketing strategies are shifting from general advertising to more targeted approaches. Marketing managers believe that the key to future growth lies not only in acquiring new customers but, more importantly, in converting existing casual riders (who are already familiar with the service) into annual members.
 
 ### **Questions :**
 - How do ride frequency and duration distributions differ between annual members and casual riders?
@@ -14,7 +14,7 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
 - Analysis Goals:
   - Understand the differences in behaviour and usage patterns between casual users and annual members by analysing historical data.
 - Business Goals:
-  - Develop and implement new, targeted marketing strategies aimed at converting casual users into annual members.
+  - Develop and implement new, targeted marketing strategies aimed at converting casual riders into annual members.
   - Maximise the total number of annual members to increase overall profitability and ensure long-term growth.
 
 ## 2. PREPARE
