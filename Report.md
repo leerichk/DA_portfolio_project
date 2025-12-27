@@ -49,7 +49,7 @@ project/
 
 
 **Data Structure:** 
-- key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
+- Key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
 - Data type overview: text, datetime, double
 
 ### **Limitations:**
