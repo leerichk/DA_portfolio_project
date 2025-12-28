@@ -24,14 +24,17 @@ To analysis sales performance to optimize inventory, marketing, and identify gro
 
 **Data Structure:** 
 - Key variables:
-  - Order ID: Unique identifier for each sales order.
-  - Date:Date of the sales transaction.
-  - Category:Broad category of the product sold (e.g., Electronics, Home Appliances, Clothing, Books, Beauty Products, Sports).
-  - Product Name:Specific name or model of the product sold.
-  - Quantity:Number of units of the product sold in the transaction.
-  - Unit Price:Price of one unit of the product.
-  - Total Price: Total revenue generated from the sales transaction (Quantity * Unit Price).
-  - Region:Geographic region where the transaction occurred (e.g., North America, Europe, Asia).
-  - Payment Method: Method used for payment (e.g., Credit Card, PayPal, Debit Card).
+  - Order ID: A unique identifier assigned to each sales order.
+  - Date: The date on which the sales transaction took place.
+  - Category: The broad category of the product being sold.
+  - Product Name: The specific name or model of the product being sold.
+  - Quantity: The number of units of the product sold in a transaction.
+  - Unit Price: The price of a single unit of the product.
+  - Total Price: The total revenue generated from a sales transaction.
+  - Region: The geographical area where the transaction took place.
+  - Payment Method: The method used to make a payment.
 
-- Data type overview:
+- Data type overview: plain text, date, number
+
+## 3. PROCESS
+**Data Cleaning Steps:**
