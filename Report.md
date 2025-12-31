@@ -12,7 +12,7 @@ This project explores into global online sales data by analyzing key seasonal pa
 5. How do specific products or categories perform in different regions, and how can marketing campaigns be tailored based on this evaluation?
 
 ### **Objectives :**
-To analysis sales performance to optimize inventory, marketing, and identify growth opportunities.
+To analyse sales performance to optimize inventory, marketing, and identify growth opportunities.
 
 ## 2. PREPARE
 **Dataset :** `Online Sales Data.csv`
