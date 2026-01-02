@@ -42,6 +42,13 @@ To analyse sales performance to optimize inventory, marketing, and identify grow
   - WarehouseLocation: The warehouse location from which the order was fulfilled.
   - OrderPriority: The priority level of the order (e.g., High, Medium, Low).
 
+- datatype: text, date time, number
 
 ## 3. PROCESS
 **Data Cleaning Steps:**
+1. Convert column "Unit Price", "Disocunt" and "ShippingCost" into "Currency" data type, and round up them into 2 decimal places.
+2. The 996 records (2%) appears to be a refund/return (the "Quantity" is negative, while the "UnitPrice" is positive). These records are moved into "refund/return" sheet.
+3. There are 1,493 records (3%) contained both negative quantity and negative unit price values. This combination is not consistent with standard sales or return transactions and may indicate data entry or integration errors. These records are considered as "dirty data" and will be removed (see "removed" sheet).
+4. Add column "TotalRevenue" to calculate the revenue, and add column "Year" and "Month" for analysis later.
+
+**Total 47,293 records**
