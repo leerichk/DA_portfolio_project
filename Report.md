@@ -44,11 +44,35 @@ To analyse sales performance to optimize inventory, marketing, and identify grow
 
 - datatype: text, date time, number
 
+**Scope:** Jan 2020 - SEP 2025
+
 ## 3. PROCESS
 **Data Cleaning Steps:**
-1. Convert column "Unit Price", "Disocunt" and "ShippingCost" into "Currency" data type, and round up them into 2 decimal places.
-2. The 996 records (2%) appears to be a refund/return (the "Quantity" is negative, while the "UnitPrice" is positive). These records are moved into "refund/return" sheet.
-3. There are 1,493 records (3%) contained both negative quantity and negative unit price values. This combination is not consistent with standard sales or return transactions and may indicate data entry or integration errors. These records are considered as "dirty data" and will be removed (see "removed" sheet).
-4. Add column "TotalRevenue" to calculate the revenue, and add column "Year" and "Month" for analysis later.
+1. Convert column "UnitPrice", "Disocunt" and "ShippingCost" into "Currency" data type, and round up "Discount" into 2 decimal places.
+2. Transactions with **nagative quantity** and **positive unit price** were treated as refunds. There are 996 records (2%) appears to be a refund. Refund records were separated into a dedicated Refunds sheet for independent analysis.
+3. Transactions with both **negative quantity** and **negative unit price** were considered invalid and removed, as they are inconsistent with standard sales or refund behavior. And it is found 1,493 records (3%) in total.
+4. To support analysis, several derived columns were created:
+   - TotalRevenue = Quantity × UnitPrice
+   - Year and Month
 
-**Total 47,293 records**
+**Total 47,293 records** after removed refund and invalid records.
+
+## 4. Analysis
+Clean sales data was used to create pivot tables for:
+- Sales trends over time
+- Product category performance
+- Regional sales patterns
+- Payment method impact
+
+Refund data was analyzed separately using focused pivot tables to identify:
+- Categories with high refund activity
+
+**This separation ensures that sales performance metrics are not distorted by refund transactions.**
+
+
+
+
+
+
+
+
