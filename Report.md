@@ -15,47 +15,35 @@ This dataset is designed for analyzing various aspects of e-commerce or retail o
 To analyse sales performance to optimize inventory, marketing, and identify growth opportunities.
 
 ## 2. PREPARE
-**Dataset :** `online_sales_dataset.csv`
+**Dataset :** `Online Sales Data.csv`
 
 ### **Data Source:**
-[Online Sales Dataset](https://www.kaggle.com/datasets/yusufdelikkaya/online-sales-dataset)
+[Online Sales Dataset - Popular Marketplace Data]([https://www.kaggle.com/datasets/yusufdelikkaya/online-sales-dataset](https://www.kaggle.com/datasets/shreyanshverma27/online-sales-dataset-popular-marketplace-data))
 
 **License:**  [CC0: Public Domain](https://creativecommons.org/publicdomain/zero/1.0/)
 
 **Data Structure:** 
 - Key variables:
-  - InvoiceNo: A unique identifier for each sales transaction (invoice).
-  - StockCode: The code representing the product’s stock-keeping unit (SKU).
-  - Description: A brief description of the product.
-  - Quantity: The number of units sold in the transaction.
-  - InvoiceDate: The date and time when the sale was recorded.
-  - UnitPrice: The price per unit of the product in the transaction currency.
-  - CustomerID: A unique identifier for each customer.
-  - Country: The customer’s country.
-  - Discount: The discount applied to the transaction, if any.
-  - PaymentMethod: The payment method used (e.g., PayPal, Bank Transfer).
-  - ShippingCost: The cost of shipping for the transaction.
-  - Category: The category to which the product belongs (e.g., Electronics, Apparel).
-  - SalesChannel: The channel through which the sale was made (e.g., Online, In-store).
-  - ReturnStatus: Indicates whether the item was returned.
-  - ShipmentProvider: The provider responsible for delivering the order (e.g., UPS, FedEx).
-  - WarehouseLocation: The warehouse location from which the order was fulfilled.
-  - OrderPriority: The priority level of the order (e.g., High, Medium, Low).
+  - Transaction ID: A unique identifier for each sales transaction (invoice).
+  - Date:Date of the sales transaction.
+  - Product Category: The category to which the product belongs.
+  - Product Name: Specific name or model of the product being sold.
+  - Units Sold: The number of units sold in the transaction.
+  - Unit Price: The price per unit of the product in the transaction currency.
+  - Total Revenue: Total amount of money earned from sales transactions (Quantity * Unit Price).
+  - Region: Geographic region where the transaction took placed.
+  - PaymentMethod: The payment method used.
 
 - datatype: text, date time, number
 
-**Scope:** Jan 2020 - SEP 2025
+**Scope:** Jan 2024 - AUG 2024
 
 ## 3. PROCESS
 **Data Cleaning Steps:**
-1. Convert column "UnitPrice", "Disocunt" and "ShippingCost" into "Currency" data type, and round up "Discount" into 2 decimal places.
-2. Transactions with **nagative quantity** and **positive unit price** were treated as refunds. There are 996 records (2%) appears to be a refund. Refund records were separated into a dedicated Refunds sheet for independent analysis.
-3. Transactions with both **negative quantity** and **negative unit price** were considered invalid and removed, as they are inconsistent with standard sales or refund behavior. And it is found 1,493 records (3%) in total.
-4. To support analysis, several derived columns were created:
-   - TotalRevenue = Quantity × UnitPrice
-   - Year and Month
-
-**Total 47,293 records** after removed refund and invalid records.
+1. Check if there any null or duplicate values and no record found.
+2. Check if the values of "Total Revenue" columns correct by using IF function, no invalid records found.
+3. Convert "Unit Price" and "Total Revenue" columns into Currency data type.
+4. To support analysis, "Month" columns were created.
 
 ## 4. Analysis
 Clean sales data was used to create pivot tables for:
