@@ -5,12 +5,12 @@
 //
 
 ### **Questions :**
-1. Which product categories generate the most profit?
-2. What are the differences in sales growth and profitability across Regions?
+1. Which product categories contribute the most to total sales, and are there highly popular products that may pose potential profitability risks due to heavy discounting or sales concentration?
+2. How do sales growth patterns differ across regions, and which regions show the strongest and most consistent revenue growth?
 3. Are there any clear trends or seasonality in sales over time?
 
 ### **Objectives :**
-To analyse sales performance to optimize inventory, marketing, and identify growth opportunities.
+To analyse sales performance and demand trends to support inventory planning, marketing strategy, and identify revenue growth opportunities.
 
 ## 2. PREPARE
 **Dataset :** `Superstore Sales Dataset.csv`
@@ -54,5 +54,9 @@ Some Sales column numbers have more than two decimal places. This may be the res
 
 ## 3. ANALYSIS
 After cleaning and transformation, clean sales data was used to create pivot tables for:
+- Overall Sales Trend
+- Product Contribution
+- Regional Sales Growth
+- Seasonality
 
 
