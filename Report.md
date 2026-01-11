@@ -5,7 +5,7 @@
 //
 
 ### **Questions :**
-1. Which product categories generate the most profit? Are there long-term losses, but still highly popular products?
+1. Which product categories generate the most profit?
 2. What are the differences in sales growth and profitability across Regions?
 3. Are there any clear trends or seasonality in sales over time?
 
@@ -39,9 +39,20 @@ To analyse sales performance to optimize inventory, marketing, and identify grow
   - Category: The category of the product ordered.
   - Sub-Category: The sub-category of the product ordered.
   - Product Name: The name of the product.
-  - Sales: The sales amount of the product.
+  - Sales: The profit of the product.
 
 
 **Scope:** Jan 2015 - Dec 2018
 
-This dataset is well-structure and no dulplcated and null values found.
+Before cleaning, the dataset was reviewed to understand its structure and potential quality issues:
+- Checked column names, data types, and missing values
+- Reviewed date fields for consistency and formatting
+- Verified whether duplicate records were present
+
+**This dataset is no dulplcated and null values found.**  
+Some Sales column numbers have more than two decimal places. This may be the result after deducting discounts, shipping costs, and other miscellaneous items. For easier analysis, the Sales column numbers are rounded to two decimal places. In addition, several columns were created to support analysis, including Year and Month.
+
+## 3. ANALYSIS
+After cleaning and transformation, clean sales data was used to create pivot tables for:
+
+
