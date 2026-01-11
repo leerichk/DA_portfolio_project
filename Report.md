@@ -5,12 +5,12 @@
 //
 
 ### **Questions :**
-1. Which categories contribute the most to profit? Are there long-term losses but still heavily sold products?
-2. What are the differences in sales growth and profitability across Regions? Which markets should companies prioritize investing in?
+1. Which product categories generate the most profit? Are there long-term losses, but still highly popular products?
+2. What are the differences in sales growth and profitability across Regions?
 3. Are there any clear trends or seasonality in sales over time?
 
 ### **Objectives :**
-//
+To analyse sales performance to optimize inventory, marketing, and identify growth opportunities.
 
 ## 2. PREPARE
 **Dataset :** `Superstore Sales Dataset.csv`
@@ -22,10 +22,26 @@
 
 **Data Structure:** 
 - Key variables:
-  //
+  - Row ID: A unique identifier for each row.
+  - Order ID: A unique identifier for each customer’s order.
+  - Order Date: The date when the product was ordered.
+  - Ship Date: The date when the product was shipped.
+  - Ship Mode: The shipping mode specified by the customer.
+  - Customer ID: A unique identifier for each customer.
+  - Customer Name: The name of the customer.
+  - Segment: The segment to which the customer belongs.
+  - Country: The country of residence of the customer.
+  - City: The city of residence of the customer.
+  - State: The state of residence of the customer.
+  - Postal Code: The postal code of the customer.
+  - Region: The region where the customer resides.
+  - Product ID: A unique identifier for the product.
+  - Category: The category of the product ordered.
+  - Sub-Category: The sub-category of the product ordered.
+  - Product Name: The name of the product.
+  - Sales: The sales amount of the product.
 
-- datatype: //
 
-**Scope:** //
+**Scope:** Jan 2015 - Dec 2018
 
-## 3. PROCESS
+This dataset is well-structure and no dulplcated and null values found.
