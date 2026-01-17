@@ -18,7 +18,7 @@ To analyse sales performance and demand trends to support inventory planning, ma
 ### **Data Source:**
 [Superstore Sales Dataset](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting)
 
-**License:**  [GPL 2]([https://creativecommons.org/publicdomain/zero/1.0/](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html))
+**License:**  [GPL 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
 **Data Structure:** 
 - Key variables:
@@ -86,5 +86,13 @@ Sales growth accelerated after a slowdown, reaching its highest annual sales fig
 
 
 ## 4. Visualisation
+<img width="1728" height="1009" alt="image" src="https://github.com/user-attachments/assets/94b29712-a93c-434c-9c19-efd09d52a17d" />
+
+
+[View interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/eric.lee4715/viz/SalesPerformanceAnalysis20152018/Overview?publish=yes)
+
+
+
+
 
 
