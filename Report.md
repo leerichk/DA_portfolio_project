@@ -2,7 +2,7 @@
 
 ## 1. ASK
 ### **Introduction :** 
-//
+This analysis aims to uncover trends in sales performance across product categories, regions, and periods. The superstore sales dataset used for this project is publicly available on Kaggle. This dataset contains transaction records for orders, including date, regions, products categories, sales, etc. The goal of this analysis it to find sales pattern, trends and possible suggestions to improve businessoperations using Excel and Tableau. 
 
 ### **Questions :**
 1. Which product categories contribute the most to total sales, and are there highly popular products that may pose potential profitability risks due to heavy discounting or sales concentration?
@@ -85,14 +85,32 @@ Sales consistently reach their peak in the Q4 of the year, with November (350,16
 Sales growth accelerated after a slowdown, reaching its highest annual sales figure in 2018. Revenue was concentrated in a few subcategories, with technology contributing the most, and sales were highly dependent on a few core states. Furthermore, sales peaked in the Q4, particularly in November and December, driven by seasonal consumer behavior and a second demand peak also occurred in September and October.
 
 
-## 4. Visualisation
+## 4. VISUALISATION
 <img width="1728" height="1009" alt="image" src="https://github.com/user-attachments/assets/94b29712-a93c-434c-9c19-efd09d52a17d" />
 
 
 [View interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/eric.lee4715/viz/SalesPerformanceAnalysis20152018/Overview?publish=yes)
 
 
+### Dashboard Overview
+The project was completed using Excel for data preparation and Tableau for visualisation. This dashboard provides an end-to-end analysis of sales performance from 2015 to 2018, focusing on overall growth, product concentration, geographic distribution, and seasonal patterns. The objective is to support data-driven decisions in inventory planning, marketing focus, and regional strategy.
 
+### Key Findings
+**Strong overall growth driven by recent years**  
+Over the four-year period, total sales reached $2.26 million, with a significant 20.3% year-over-year increase in 2018. This indicates strong momentum, following a slight decline in 2016.
 
+**Revenue is concentrated in a small number of product sub-categorie**  
+Sales are relatively balanced across the three categories, but a few sub-categories, like Phones, Chairs, Storage, and Machines, make up a disproportionate share of total revenue. This suggests prioritizing these products in inventory and promotional strategies.
+
+**Sales performance varies significantly by geography**  
+Sales are heavily concentrated in a few large states, particularly California, which alone contributes nearly one-fifth of the total revenue.  Other major contributors include New York and Texas, highlighting the uneven regional performance and potential growth opportunities in states that are currently underpenetrated.
+
+**Clear seasonality with strong year-end peaks**  
+Monthly sales trends reveal consistent seasonality across all years, with noticeable peaks in Q4 (September–December). This pattern suggests demand is strongly influenced by year-end purchasing behaviour, underscoring the importance of proactive inventory and staffing planning during peak periods.
+
+### Business Implications
+- Prioritize investing in inventory and marketing for high-performing sub-categories that generate the majority of revenue.
+- Enhance regional strategies in top-performing states while exploring targeted expansion in underperforming regions.
+- Align inventory planning and promotional campaigns with anticipated year-end demand spikes to maximize sales opportunities.
 
 
