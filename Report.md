@@ -67,7 +67,8 @@ Insights were generated using Excel Pivot Tables focusing on 4 key dimensions: *
 
 
 ### 3.2 Pivot Table 2 (Product Contribution)
-<img width="485" height="491" alt="image" src="https://github.com/user-attachments/assets/eb451244-c18a-4ea0-aedc-870c27cf9689" />
+<img width="484" height="490" alt="image" src="https://github.com/user-attachments/assets/c7890241-9a3e-4477-90ea-0def69b48b16" />
+
 
 **Observations:**
 - Category Level: Revenue is balanced across categories, led by Technology (36.59%), followed closely by Furniture (32.22%) and Office Supplies (31.19%).
