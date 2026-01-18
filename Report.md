@@ -1,19 +1,19 @@
 # Project 2: Sales Analysis
 
 ## 1. ASK
-### **Introduction :** 
-This analysis aims to uncover trends in sales performance across product categories, regions, and periods. The superstore sales dataset used for this project is publicly available on Kaggle. This dataset contains transaction records for orders, including date, regions, products categories, sales, etc. The goal of this analysis it to find sales pattern, trends and possible suggestions to improve businessoperations using Excel and Tableau. 
+### **Introduction :**
+The Superstore has seen consistent sales volume, but the management team is concerned that revenue growth has stalled and customer acquisition is slowing in certain regions. This analysis aims to identify trends in sales performance across various product categories, regions, and time periods. The superstore sales dataset used for this project is publicly available on Kaggle. This dataset contains transaction records for orders, including date, regions, product categories, sales, etc.
 
 ### **Questions :**
-1. Which product categories contribute the most to total sales, and are there highly popular products that may pose potential profitability risks due to heavy discounting or sales concentration?
+1. Which product categories contribute the most total revenue?
 2. How do sales growth patterns differ across regions, and which regions show the strongest and most consistent revenue growth?
-3. Are there any clear trends or seasonality in sales over time?
+3. Are there any clear trends or seasonality in sales over time? Are there any months with exceptionally high sales?
 
 ### **Objectives :**
 To analyse sales performance and demand trends to support inventory planning, marketing strategy, and identify revenue growth opportunities.
 
-## 2. PREPARE
-**Dataset :** `Superstore Sales Dataset.csv`
+## 2. PREPARE & CLEANING
+**Dataset:** `Superstore Sales Dataset.csv`
 
 ### **Data Source:**
 [Superstore Sales Dataset](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting)
@@ -22,67 +22,77 @@ To analyse sales performance and demand trends to support inventory planning, ma
 
 **Data Structure:** 
 - Key variables:
-  - Row ID: A unique identifier for each row.
-  - Order ID: A unique identifier for each customer’s order.
-  - Order Date: The date when the product was ordered.
-  - Ship Date: The date when the product was shipped.
-  - Ship Mode: The shipping mode specified by the customer.
-  - Customer ID: A unique identifier for each customer.
-  - Customer Name: The name of the customer.
-  - Segment: The segment to which the customer belongs.
-  - Country: The country of residence of the customer.
-  - City: The city of residence of the customer.
-  - State: The state of residence of the customer.
-  - Postal Code: The postal code of the customer.
-  - Region: The region where the customer resides.
-  - Product ID: A unique identifier for the product.
-  - Category: The category of the product ordered.
-  - Sub-Category: The sub-category of the product ordered.
-  - Product Name: The name of the product.
-  - Sales: The profit of the product.
+  - `Row ID`: A unique identifier for each row.
+  - `Order ID`: A unique identifier for each customer’s order.
+  - `Order Date`: The date when the product was ordered.
+  - `Ship Date`: The date when the product was shipped.
+  - `Ship Mode`: The shipping mode specified by the customer.
+  - `Customer ID`: A unique identifier for each customer.
+  - `Customer Name`: The name of the customer.
+  - `Segment`: The segment to which the customer belongs.
+  - `Country`: The country of residence of the customer.
+  - `City`: The city of residence of the customer.
+  - `State`: The state of residence of the customer.
+  - `Postal Code`: The postal code of the customer.
+  - `Region`: The region where the customer resides.
+  - `Product ID`: A unique identifier for the product.
+  - `Category`: The category of the product ordered.
+  - `Sub-Category`: The sub-category of the product ordered.
+  - `Product Name`: The name of the product.
+  - `Sales`: The revenue of the order. (All values are assumed to be in USD ($), though not explicitly labelled.)
 
 
 **Scope:** Jan 2015 - Dec 2018
 
-Before cleaning, the dataset was reviewed to understand its structure and potential quality issues:
-- Checked column names, data types, and missing values
-- Reviewed date fields for consistency and formatting
-- Verified whether duplicate records were present
+### **Limitations:**
+- Since the dataset does not include `Discount` and `Profit` columns, this report may not have provided a comprehensive analysis of the company's overall profit performance. However, this analysis focuses on sales performance and demand patterns, with highlighting areas where high sales concentration.
+- This dataset may not reflect current 2024 economic inflation or market conditions.
 
-**This dataset is no dulplcated and null values found.**  
-Some Sales column numbers have more than two decimal places. This may be the result after deducting discounts, shipping costs, and other miscellaneous items. For easier analysis, the Sales column numbers are rounded to two decimal places. In addition, several columns were created to support analysis, including Year and Month.
+Before analysis, the dataset was reviewed to understand its structure and potential quality issues:
+- Verified that the dataset contained no duplicate records and no missing values.
+- Validated date fields to ensure them were correctly formatted.
+- Raw sales figures contained floating-point decimals (e.g., $957.5775). These were rounded to two decimal places to align with standard currency reporting.
+- `Year` and ` Month` columns were created to support analysis (Extracted from `Order Date`).
+
 
 ## 3. ANALYSIS
-After cleaning and transformation, clean sales data was used to create pivot tables for:
-- Overall Sales Trend
-- Product Contribution
-- Regional Sales Growth
-- Seasonality
+Insights were generated using Excel Pivot Tables focusing on 4 key dimensions: **Overall Sales Trends**, **Product Contribution**, **Regional Sales**, and **Seasonality**.
 
-### 3.1 Pivot Table 1: Overall Sales Trend
+
+### 3.1 Pivot Table 1 (Overall Sales Trends)
 <img width="249" height="154" alt="image" src="https://github.com/user-attachments/assets/11493014-652e-4630-8fb4-cd95bbc97aaa" />
 
-Sales declined slightly from 2015 to 2016, but then experienced strong growth in 2017 and 2018, reaching its highest level in 2018. The initial decline indicated short-term demand fluctuations, while the subsequent recovery suggested improved market conditions or more effective sales strategies in the later years. The company should review the changes implemented after 2016 to identify the successful drivers of growth and replicate these strategies to sustain sales momentum.
+**Observation:** Sales slightly declined from 2015 to 2016 but recovered strongly in 2017, peaking in 2018. 
+**Insight:** This upward trend suggests market maturity or effective sales strategies in 2016. The initial decline indicated short-term demand fluctuations, while the recovery suggested improved market conditions or better sales strategies. The company is currently growing, with 2018 setting a new performance baseline. To maintain sales momentum, the company should review changes after 2016 to replicate successful growth drivers.
 
-### 3.2 Pivot Table 2: Product Contribution
+
+### 3.2 Pivot Table 2 (Product Contribution)
 <img width="485" height="491" alt="image" src="https://github.com/user-attachments/assets/eb451244-c18a-4ea0-aedc-870c27cf9689" />
 
-Technology stands as the largest revenue contributor, accounting for a significant 36.59% of total sales. Furniture follows closely with 32.22%, while Office Supplies contribute 31.19%. This distribution suggests a relatively balanced allocation across the three categories. Although revenue is not heavily reliant on a single category, Technology plays a crucial role in driving overall sales performance. Consequently, the company should prioritize demand forecasting and inventory planning for Technology products, as fluctuations in this category could have a disproportionate impact on total revenue.
+**Observations:**
+- Category Level: Revenue is balanced across categories, led by Technology (36.59%), followed closely by Furniture (32.22%) and Office Supplies (31.19%).
+- Sub-Category Level: Sales are highly concentrated in three sub-categories: Phones, Chairs, and Storage, which generate over 38% of total revenue.  
+**Insights:** While the categories seem balanced, the business heavily relies on specific “Hero Products” (Phones & Chairs). Inventory shortages in these products would disproportionately impact revenue. Therefore, these three sub-categories should be prioritized to ensure supply chain resilience and strengthen marketing. Also, Technology category drives sales, so focus on demand forecasting and inventory planning for these products.
 
-Furthermore, a small number of sub-categories, including Phones (14.49%), Chairs (14.27%), and Storage (9.70%), collectively contribute over 38% of total sales. This indicates a high level of concentration in sales within a few high-demand sub-categories, suggesting that customer demand is focused on specific product types rather than being evenly distributed. Therefore, these key sub-categories should be treated as priority products for inventory availability and targeted marketing. On the other hand, lower-contributing sub-categories may require review to assess their strategic importance.
+### 3.3 Pivot Table 3 (Regional Sales)
+<img width="427" height="739" alt="image" src="https://github.com/user-attachments/assets/c5150d43-4ce3-49dc-aa0a-eaf2fae04246" />
 
-### 3.3 Pivot Table 3: Regional Sales
-<img width="426" height="736" alt="image" src="https://github.com/user-attachments/assets/45cd0dc1-d29c-4cc1-8760-0d02eff3ed16" />
 
-Sales are heavily concentrated in a few large states, with California (446,306), New York (306,361), Texas (168,573), and Washington (135,207) collectively contributing a substantial portion of total sales over the four-year period.  This makes revenue performance highly dependent on a small number of core markets, making overall sales highly sensitive to demand fluctuations in these states.  Therefore, these high-contributing states should be prioritized for inventory availability, customer retention initiatives, and targeted marketing.  However, the company should also monitor the concentration risk from over-reliance on a limited number of markets.  While some states, like California, New York, and Texas, show consistent sales growth over time, many smaller states exhibit highly volatile or irregular sales patterns, including years with minimal or no sales activity. This suggests uneven market penetration and varying levels of demand maturity across states, with some markets still underdeveloped or opportunistic rather than stable revenue sources.  Consequently, the company should differentiate its regional strategy by maintaining stable operations in mature markets while selectively evaluating whether investment in smaller, volatile states can be scaled efficiently or should remain low-priority.
+**Observation:** Sales are concentrated in a few large states, with California, New York, Texas, and Washington collectively contributing a significant portion of total sales. Conversely, many smaller states show irregular sales patterns, with minimal or zero sales in certain years.
+**Insight:** The "Big 4" states act as the engine of the business. Therefore, the company should focus on inventory availability, customer maintenance, and targeted marketing in these high-contributing areas. In addition, smaller states show inconsistent presence and uneven market penetration. This indicates varying levels of demand maturity across states, with some markets still underdeveloped. The company should differentiate its regional strategy by maintaining stable operations in mature markets.
 
-### 3.4 Pivot Table 4: Seasonality
+### 3.4 Pivot Table 4 (Seasonality)
 <img width="654" height="347" alt="image" src="https://github.com/user-attachments/assets/d501456a-fc98-447a-911f-40b93d8a825f" />
 
-Sales consistently reach their peak in the Q4 of the year, with November (350,162) and December (321,480) being the most significant contributors. These two months collectively account for a substantial portion of the total annual sales across all four years. Customer purchasing behavior exhibits a strong year-end seasonal pattern, likely influenced by holiday demand and end-of-year purchasing cycles. To effectively manage peak demand and prevent stock shortages during this critical sales period, inventory stocking, logistics capacity, and marketing campaigns should be scaled up in advance of Q4. Additionally, marketing initiatives and inventory planning should also consider early autumn demand to maximize revenue opportunities beyond the year-end peak.
+**Observation:** Sales consistently peak in Q4 (October – December), with November and December accounting for the highest volume. A secondary smaller peak is often observed in September.
+**Insight:** The Q4 sales peak overlap with the Holiday Season (Black Friday, Christmas). The September activity likely correlates with "Back to School" demand for Office Supplies and Technology. To effectively manage peak demand and prevent stock shortages, marketing should launch "Early Bird" campaigns in October to capture demand before competitors, and logistics and inventory planning must ramp up in August to prepare for this predictable year-end surge.
+
 
 ### 3.5 Summarise
-Sales growth accelerated after a slowdown, reaching its highest annual sales figure in 2018. Revenue was concentrated in a few subcategories, with technology contributing the most, and sales were highly dependent on a few core states. Furthermore, sales peaked in the Q4, particularly in November and December, driven by seasonal consumer behavior and a second demand peak also occurred in September and October.
+1. **Growth:** Revenue is trending upward, peaking in 2018.
+2. **Product Contribution**: Technology is the primary driver, with high dependency on Phones and Chairs.
+3. **Regional Sales**: Revenue is heavily concentrated in coastal hubs (California, New York, Washington) and Texas.
+4. **Seasonality**: The business is highly seasonal, with the majority of revenue generated in the final quarter of the year.
 
 
 ## 4. VISUALISATION
