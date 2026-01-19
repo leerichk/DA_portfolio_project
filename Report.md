@@ -100,28 +100,30 @@ Insights were generated using Excel Pivot Tables focusing on 4 key dimensions: *
 <img width="1728" height="1009" alt="image" src="https://github.com/user-attachments/assets/94b29712-a93c-434c-9c19-efd09d52a17d" />
 
 
-[View interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/eric.lee4715/viz/SalesPerformanceAnalysis20152018/Overview?publish=yes)
+
+
+**[View interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/eric.lee4715/viz/SalesPerformanceAnalysis20152018/Overview?publish=yes)**
 
 
 ### Dashboard Overview
-The project was completed using Excel for data preparation and Tableau for visualisation. This dashboard provides an end-to-end analysis of sales performance from 2015 to 2018, focusing on overall growth, product concentration, geographic distribution, and seasonal patterns. The objective is to support data-driven decisions in inventory planning, marketing focus, and regional strategy.
+The project was completed using Excel for data preparation and Tableau for visualisation. This dashboard provides an end-to-end analysis of sales performance from 2015 to 2018, focusing on overall growth, product concentration, geographic distribution, and seasonal patterns. The dashboard allows stakeholders to interactively filter by Year and Region to identify trends.
 
 ### Key Findings
 **Strong overall growth driven by recent years**  
-Over the four-year period, total sales reached $2.26 million, with a significant 20.3% year-over-year increase in 2018. This indicates strong momentum, following a slight decline in 2016.
+Over the four-year period, total sales reached $2.26 million, with a significant 20.3% year-over-year increase in 2018. Signaling a successful shift in sales strategy.
 
-**Revenue is concentrated in a small number of product sub-categorie**  
-Sales are relatively balanced across the three categories, but a few sub-categories, like Phones, Chairs, Storage, and Machines, make up a disproportionate share of total revenue. This suggests prioritizing these products in inventory and promotional strategies.
+**Revenue is concentrated in a small number of product sub-categories**  
+While revenue appears balanced across the three main categories (Furniture, Office Supplies, Technology), it is heavily reliant on specific sub-categories. Phones and Chairs alone drive a disproportionate share of revenue. This concentration creates a supply chain risk—if these two items go out of stock, revenue will descent.
 
 **Sales performance varies significantly by geography**  
-Sales are heavily concentrated in a few large states, particularly California, which alone contributes nearly one-fifth of the total revenue.  Other major contributors include New York and Texas, highlighting the uneven regional performance and potential growth opportunities in states that are currently underpenetrated.
+Sales are heavily concentrated in a few large states, particularly California, which alone contributes nearly 20% of the total revenue, followed by New York and Texas. Conversely, areas of the central United States show low market penetration, highlighting the uneven regional performance and potential growth opportunities in states that are currently low penetration rates.
 
 **Clear seasonality with strong year-end peaks**  
-Monthly sales trends reveal consistent seasonality across all years, with noticeable peaks in Q4 (September–December). This pattern suggests demand is strongly influenced by year-end purchasing behaviour, underscoring the importance of proactive inventory and staffing planning during peak periods.
+Monthly sales trends reveal consistent seasonality across all years, with outstanding peaks in Q4 (September–December). This pattern suggests demand is strongly influenced by year-end purchasing behaviour, emphasizing the importance of proactive inventory and staffing planning during peak periods. This confirms that end-of-year holidays and budget cycles are the primary revenue drivers.
 
 ### Business Implications
-- Prioritize investing in inventory and marketing for high-performing sub-categories that generate the majority of revenue.
-- Enhance regional strategies in top-performing states while exploring targeted expansion in underperforming regions.
-- Align inventory planning and promotional campaigns with anticipated year-end demand spikes to maximize sales opportunities.
+1. **Protect the "Core" market**: Ensure stock availability for Phones and Chairs and maintain high sevive levels in California and New York, as these are engines of the business.
+2. **"Year-end Speed" Strategy**: Logistics and staffing must be ramped up starting in August to prevent bottlenecks during the peak season in Q4.
+3. **Expansion vs. Efficiency**: For underperforming states, management should decide whether to aggressively attract customers or reduce logistics costs to focus solely on high-yield regions.
 
 
