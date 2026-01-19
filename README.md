@@ -18,10 +18,8 @@
 
 ## Technical Workflow
 1.  **Data Cleaning (Excel):**
-    * Standardized currency formats (rounded to 2 decimals).
-    * Parsed dates (`Order Date`, `Ship Date`) for time-series analysis.
-    * Verified data integrity (0 duplicates, 0 nulls in key fields).
+    - Validated date fields, and created Year and Month columns for analysis.  
 2.  **Analysis (Excel Pivot Tables):**
-    * Aggregated sales by Year, Region, and Category to find high-level trends.
+    - Aggregated sales by Year, Region, and Category to find high-level trends.
 3.  **Visualization (Tableau):**
-    * Built an interactive dashboard combining Map, Bar, and Line charts to allow for "Drill Down" analysis.
+    - Built an interactive dashboard combining Map, Bar, and Line charts to allow for "Drill Down" analysis.
