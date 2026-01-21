@@ -111,16 +111,16 @@ Insights were generated using Excel Pivot Tables, focusing on 4 key dimensions: 
 The project was completed using Excel for data preparation and Tableau for visualisation. This dashboard provides an end-to-end analysis of sales performance from 2015 to 2018, focusing on overall growth, product concentration, geographic distribution, and seasonal patterns. The dashboard allows stakeholders to interactively filter by Year and Region to identify trends.
 
 ### Key Findings
-**Strong overall growth driven by recent years**  
+**1. Strong overall growth driven by recent years**  
 Over the four-year period, total sales reached $2.26 million, with a significant 20.3% year-over-year increase in 2018. Signalling a successful shift in sales strategy.
 
-**Revenue is concentrated in a small number of product sub-categories**  
+**2. Revenue is concentrated in a small number of product sub-categories**  
 While revenue appears balanced across the three main categories (Furniture, Office Supplies, Technology), it is heavily reliant on specific sub-categories. Phones and Chairs alone drive a disproportionate share of revenue. This concentration creates a supply chain risk—if these two items go out of stock, revenue will decrease.
 
-**Sales performance varies significantly by geography**  
+**3. Sales performance varies significantly by geography**  
 Sales are heavily concentrated in a few large states, particularly California, which alone contributes nearly 20% of the total revenue, followed by New York and Texas. Conversely, areas of the central United States show low market penetration, highlighting the uneven regional performance and potential growth opportunities in states that are currently low penetration rates.
 
-**Clear seasonality with strong year-end peaks**  
+**4. Clear seasonality with strong year-end peaks**  
 Monthly sales trends reveal consistent seasonality across all years, with outstanding peaks in Q4 (September–December). This pattern suggests demand is strongly influenced by year-end purchasing behaviour, emphasising the importance of proactive inventory and staffing planning during peak periods. This confirms that end-of-year holidays and budget cycles are the primary revenue drivers.
 
 ### Business Implications
