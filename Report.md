@@ -191,6 +191,6 @@ GROUP BY day_of_week, member_casual
 ORDER BY day_of_week, member_casual;
 ```
 <img width="297" height="412" alt="image" src="https://github.com/user-attachments/assets/a2ecd294-4a0e-432e-92a6-8f7106f3b1c6" /> \
-Members have higher ride counts on every day. Casual rides peak on weekends, while member rides are more evenly distributed and slightly higher on weekdays, suggesting commuting-related usage. It shows that members are the steady revenue drivers, while casual riders are the primary driver of peak demand.
+Members have higher ride counts on every day. Casual rides peak on weekends, while member rides are more evenly distributed and slightly higher on weekdays, suggesting commuting-related usage. It shows that members are the steady revenue drivers, while casual riders are the primary driver of peak demand.  
 You may also view the [R Markdown](R_markdown) for further analysis of the report. 
 
