@@ -1,4 +1,4 @@
-# Project 2: Sales Analysis
+# Project 2: Superstore Sales Performance Analysis
 
 ## 1. ASK
 ### **Introduction :**
