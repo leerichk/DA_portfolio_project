@@ -9,7 +9,7 @@ Divvy is a bike-share system in Chicago and Evanston, offering a convenient and 
 ---
 
 ## Repository Structure
-* `Report.md` - Definition of the business task and data limitations, and SQL scripts used to merge and clean the 5.7 million row dataset.
+* `Report.md`- Definition of the business task and data limitations, and SQL scripts used to merge and clean the 5.7 million row dataset.
 * `divvy_trips.Rmd` - R Markdown file containing the analysis code and visualizations.
 * `divvy_trips.html` - The full interactive report generated from R Markdown.
 ---
