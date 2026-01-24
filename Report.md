@@ -59,6 +59,9 @@ project/
 ## 3. PROCESS
 **Data Cleaning Steps:**
 Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YYMM_divvy_trips", such as 202301_divvy_trips.
+<details>
+	<summary>**Data Cleaning Code Using SQL**</summary>
+	
 ```sql
 # Step 1: Combine all raw monthly tables into one Master Table first
 CREATE TABLE 2023_divvy_trips AS
@@ -120,6 +123,7 @@ WHERE start_station_name IS NULL OR end_station_name IS NULL;
 # 1,280,658 records found, about 23.5% of the records were missing the station name
 # Since these records still contain valid data for time, date, and user-type analysis, I decided to keep them in the dataset.
 ```
+</details>
 
 ## 4. ANALYZE
 Cleaned data will undergo a simple processing in SQL to have a brief overview.
