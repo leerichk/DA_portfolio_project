@@ -1,6 +1,6 @@
 # Project 1: Divvy Trips Data Analysis
 ## Overview
-Divvy is a bike-share system in Chicago and Evanston, offering a convenient and affordable transportation option. Riders can unlock bikes from one station and return them to any other station in the system. The company has two user segments: Casual Riders and Annual Members.
+Divvy is a bike-share system in Chicago, offering a convenient and affordable transportation option. Riders can unlock bikes from one station and return them to any other station in the system. The company has two user segments: Casual Riders and Annual Members.
 
 * **The Business Problem:** Annual members are significantly more profitable than casual riders.
 * **The Goal:** Design marketing strategies to convert casual riders into annual members.
