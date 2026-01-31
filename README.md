@@ -10,8 +10,6 @@ I am a Junior Data Analyst who specializes in uncovering hidden trends in large 
 My approach combines **technical precision** with **strategic insight**. I am passionate about moving beyond *"what happened"* to answer *"why it matters"* and *"what we should do next."*
 
 
-**Contact:** leerichungkwan@gmail.com
-
 ---
 
 ### **Featured Projects**
