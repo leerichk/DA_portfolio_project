@@ -1,6 +1,5 @@
 # Project 1: Divvy Trips Data Analysis
 
-## 1. ASK
 ### **Background :** 
 Divvy is a bike-share system with two main customer segments: casual riders and annual members. Financial analysis shows that annual memberships are significantly more profitable than casual riders. Marketing strategies are shifting from general advertising to more targeted approaches. Marketing managers believe that the key to future growth lies not only in acquiring new customers but, more importantly, in converting existing casual riders (who are already familiar with the service) into annual members.
 
@@ -17,7 +16,6 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
   - Develop and implement new, targeted marketing strategies aimed at converting casual riders into annual members.
   - Maximise the total number of annual members to increase overall profitability and ensure long-term growth.
 
-## 2. PREPARE
 **Dataset :** 
 ```
 project/
@@ -56,7 +54,6 @@ project/
 - We cannot track individual user behaviour over time (e.g., we cannot see if a specific casual rider upgraded to a member), as there are no unique User IDs in the dataset. We can only analyse aggregate behavioural trends.
 - The dataset lacks pricing information, so we will focus on ride behaviour instead of financial profit. In other words, it is hard to conclude anything related to financials.
 
-## 3. PROCESS
 **Data Cleaning Steps:**
 Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YYMM_divvy_trips", such as 202301_divvy_trips.
 <details>
@@ -125,7 +122,6 @@ WHERE start_station_name IS NULL OR end_station_name IS NULL;
 ```
 </details>
 
-## 4. ANALYZE
 Cleaned data will undergo a simple processing in SQL to have a brief overview.
 ```sql
 # Calculate the average ride length by month and user type
