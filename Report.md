@@ -5,7 +5,7 @@ Divvy is a bike-share system with two main customer segments: casual riders and 
 
 ### **Questions :**
 - How do ride frequency and duration distributions differ between annual members and casual riders?
-- How does seasonality and day-of-week usage vary between the two user groups?
+- How do seasonality and day-of-week usage vary between the two user groups?
 - Can we infer different usage purposes (e.g., commuting vs. leisure) based on peak ride times?
 - How can digital media be most effectively leveraged to influence the conversion of these casual users?
 
@@ -45,7 +45,6 @@ project/
 **License:** [Divvy Data License Agreement](https://divvybikes.com/data-license-agreement)
 
 
-
 **Data Structure:** 
 - Key variables: ride_id, rideable_type, started_at, ended_at, start_station_name, start_stattion_id, end_station_name, end_station_id, start_lat, start_lng, end_lat, end_lng, member_casual
 - Data type overview: text, datetime, double
@@ -53,6 +52,8 @@ project/
 ### **Limitations:**
 - We cannot track individual user behaviour over time (e.g., we cannot see if a specific casual rider upgraded to a member), as there are no unique User IDs in the dataset. We can only analyse aggregate behavioural trends.
 - The dataset lacks pricing information, so we will focus on ride behaviour instead of financial profit. In other words, it is hard to conclude anything related to financials.
+
+---
 
 **Data Cleaning Steps:**
 Use the "Table Data Import Wizard" in MySQL Workbench to import the data into SQL and rename it to the format "YYMM_divvy_trips", such as 202301_divvy_trips.
