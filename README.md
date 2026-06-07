@@ -1,4 +1,4 @@
-
+## Project 2: Analysis of Japanese Restaurant Market in Kowloon
 
 **Analysis tools:** Python (Pandas, Requests) + Google Places API + Tableau Public  
 
