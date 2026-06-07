@@ -1,4 +1,4 @@
-# Project 2: Analysis of the Competitiveness of the F&B Market in Kowloon
+# Project 2: Data Analysis Report of Japanese Restaurant Market in Kowloon
 
 ### **Background ：**
 I work for a mid-sized restaurant group that is preparing to expand. The group currently only has the funds to open a brand new Japanese restaurant in Kowloon, but management is internally divided on "location" and "pricing strategy."
