@@ -10,6 +10,8 @@ While prime districts such as Mong Kok and Tsim Sha Tsui attract high customer t
 
 ## 1.2 Business Question
 **What is the optimal location and pricing strategy for opening a new Japanese restaurant in Kowloon?**
+
+
 To answer the main business question, the analysis will investigate the following:
 
 ### **Location Analysis**
@@ -70,6 +72,127 @@ The dataset was deemed suitable for exploratory analysis aimed at identifying:
 - Distribution of restaurant pricing levels
 - Customer rating patterns
 - Potential market opportunities for a new Japanese restaurant in Kowloon
+
+# 3. Data Cleaning and Preparation
+Before conducting any analysis, the dataset was examined to identify missing values, data consistency issues, and unusual distributions that could affect the reliability of the results.The dataset contained 177 Japanese restaurants and 8 variables, including district, restaurant name, rating, review count, pricing information, and geographic coordinates.
+
+## 3.1 Missing Values Summary
+| **Column** | **Missing Values** |
+| --- | --- |
+| Rating | 1 |
+| Price_Level | 136 |
+| Other Fields | 0 |
+
+The assessment revealed two data quality issues:
+1. One missing value in the Rating field.
+2. A substantial number of missing values in the Price_Level field.
+
+### 3.1.1 Rating Field
+The Rating variable contained only one missing observation, representing approximately 0.56% of the dataset.Since customer ratings play an important role in subsequent analyses and the missing proportion was negligible, the affected record was removed from the dataset.  
+
+`df = df.dropna(subset=['Rating'])`  
+
+After removal, 176 valid observations remained.
+
+### 3.1.2 Price Level
+The Price_Level field contained 136 missing values, accounting for approximately 76.8% of all records.Further investigation suggested that many restaurants on Google Maps do not provide pricing information, particularly smaller independent restaurants and newly established businesses.Removing these observations would significantly reduce the available sample size and introduce unnecessary bias into the analysis.Therefore, missing values were retained and categorized as "Unknown".  
+
+`df['Price_Level'] = df['Price_Level'].fillna('Unknown')`
+
+## 3.2 Price Category Standardization
+To improve readability and business interpretation, numerical pricing levels provided by Google Places were converted into descriptive labels.
+
+| **Original Value** | **Label** |
+| --- | --- |
+| 1 | $ (cheap) |
+| 2 | $$ (medium) |
+| 3 | $$$ (slightly expensive) | 
+| 4 | $$$$ (extremely expensive) |
+| Unknown | Unknown |
+
+This transformation makes pricing segments easier to interpret during exploratory and business analyses.
+
+## 3.3 Distribution Assessment
+Descriptive statistics showed that restaurant ratings ranged from 2.6 to 5.0, which is consistent with typical customer review behavior on Google Maps.The Reviews_Count variable exhibited a highly right-skewed distribution, with a small number of well-known restaurants receiving thousands of reviews while many smaller restaurants received relatively few reviews.Although the distribution was uneven, it reflects realistic market conditions rather than data quality problems. Therefore, no outlier removal was performed.
+
+## 3.4 Final Dataset
+After cleaning and transformation:
+- Records with missing ratings were removed.
+- Missing price information was retained as "Unknown".
+- Pricing levels were standardized into business-friendly categories.
+- No unreasonable values were identified.
+
+The cleaned dataset was exported for subsequent data analysis.
+
+# 4. Exploratory Data Analysis
+## 4.1 Market Saturation by District
+The first objective was to understand the level of market saturation across the selected Kowloon districts.
+| **District** | **Number of Restaurants** | **Average Rating** | **Total Reviews** |
+| --- | --- | --- | -- |
+| Kwun Tong | 61 | 4.09 | 14,978 |
+| Mong Kok | 57 | 4.10 | 18,351 |
+| Tsim Sha Tsui | 48 | 4.35 | 11,130 |
+| Sham Shui Po | 10 | 3.97 | 777 |
+
+### 4.1.1 Key Findings
+- Kwun Tong and Mong Kok contain the largest number of Japanese restaurants, indicating a highly developed and competitive market.
+- Mong Kok generated the highest total review volume, suggesting strong customer engagement and visibility.
+- Tsim Sha Tsui achieved the highest average rating (4.35), indicating generally strong customer satisfaction despite having fewer restaurants than Kwun Tong and Mong Kok.
+- Sham Shui Po contained significantly fewer Japanese restaurants and generated substantially lower review activity.
+
+### 4.1.2 Business Implications
+The results suggest that Mong Kok and Kwun Tong are highly saturated markets with a large number of competitors. In contrast, Sham Shui Po appears relatively underdeveloped, although lower review activity may indicate weaker customer engagement.Tsim Sha Tsui presents an interesting balance between customer satisfaction and market size, warranting further investigation.
+
+
+## 4.2 Relationship Between Pricing and Customer Satisfaction
+To evaluate whether pricing strategy influences customer perception, restaurants with available pricing information were grouped by price category.
+| **Price Segment** | **Number of Restaurants** | **Average Rating** | **Average Reviews** |
+| --- | --- | --- | --- |
+| $ (Cheap) | 1 | 4.20 | 537 |
+| $$ (Medium) | 34 | 3.96 | 597.97 |
+| $$$ (Slightly Expensive) | 4 | 4.18 | 706.50 |
+| $$$$ (Extremely Expensive) | 2 | 4.25 | 197.50 |
+
+### 4.2.1 Key Findings
+- Medium-priced restaurants represent the majority of restaurants with available pricing data.
+- Higher-priced restaurants generally received slightly higher ratings than medium-priced restaurants.
+- Restaurants in the $$$ category also recorded the highest average review counts.
+
+### 4.2.2 Business Implications
+A preliminary pattern suggests that customers may perceive premium dining experiences more favorably.
+
+However, the available pricing data covers only a subset of restaurants, and the sample size for higher-priced segments is limited. Therefore, these findings should be interpreted cautiously.
+
+## 4.3 Competitive Intensity Analysis
+To identify competitive pressure within each district, the density of strong competitors was examined.
+
+- Restaurants with **Rating >= 4.2** and **Reviews_Count >= 500** were classified as strong competitors.
+
+| **District** | **Restaurants** | **Strong Competitors** | **Competitor Density (%)** |
+| --- | --- | --- | --- |
+| Mong Kok | 57 | 5 | 8.77 |
+| Tsim Sha Tsui | 48 | 3 | 6.25 |
+| Kwun Tong | 61 | 3 | 4.92 |
+| Sham Shui Po | 10 | 0 | 0.00 |
+
+### 4.3.1 Key Findings
+- Mong Kok exhibits the highest concentration of strong competitors.
+- Tsim Sha Tsui also shows substantial competitive pressure despite having fewer restaurants.
+- Kwun Tong has the largest restaurant count but a relatively lower density of top-performing competitors.
+- No strong competitors were identified in Sham Shui Po.
+
+### 4.3.2 Business Implications
+Entering Mong Kok would likely require competing directly against several highly established restaurants.
+
+Kwun Tong may offer a more balanced environment, combining significant market presence with relatively lower concentrations of top-tier competitors.
+
+Sham Shui Po faces the least competitive pressure, but limited customer engagement indicators suggest potential demand constraints.
+
+
+
+
+
+
 
 
 
