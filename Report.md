@@ -188,6 +188,125 @@ Kwun Tong may offer a more balanced environment, combining significant market pr
 
 Sham Shui Po faces the least competitive pressure, but limited customer engagement indicators suggest potential demand constraints.
 
+# 5. Data Visualization and Insights
+To transform the cleaned dataset into actionable business insights, three interactive dashboards were developed using Tableau. Each dashboard focuses on a different aspect of the market: overall market conditions, competitive landscape, and pricing strategy.
+
+## 5.1 Dashboard 1: Market Overview
+<img width="1516" height="874" alt="image" src="https://github.com/user-attachments/assets/784824e5-2c88-470b-9cf0-093004d63818" />
+
+The Market Overview dashboard provides a high-level summary of the Japanese restaurant market in Kowloon.
+
+**KKey Metrics**  
+| KPI | Value |
+| --- | --- |
+| Total Japanese Restaurants | 176 |
+| Average Rating | 4.16 | 
+| Median Reviews Count | 141 |
+| Strong Competitors | 11 |
+
+*A strong competitor is defined as a restaurant with a rating of at least 4.2 and more than 500 customer reviews.*
+
+**Geographic Distribution Map**  
+A map visualization was created to display the spatial distribution of Japanese restaurants across four selected districts:
+- Mong Kok
+- Tsim Sha Tsui
+- Kwun Tong
+- Sham Shui Po
+
+The map shows that restaurants are heavily concentrated in Mong Kok, Tsim Sha Tsui, and Kwun Tong, while Sham Shui Po contains significantly fewer Japanese restaurants.
+
+**Rating vs Reviews Scatter Plot**  
+A scatter plot was used to examine the relationship between customer satisfaction (rating) and customer engagement (review count).Key observations include:
+- Most restaurants have ratings between 3.8 and 4.6.
+- Review counts are highly skewed, with a few well-known restaurants accumulating over 1,000 reviews.
+- High ratings do not always correspond to high review volumes.
+- Several restaurants exhibit strong ratings but relatively low review counts, suggesting potential "hidden gems" with growth opportunities.
+
+**Restaurant Count by District**  
+A bar chart was used to compare market saturation among districts.
+| District | Number of Restaurants |
+| --- | --- |
+| Kwun Tong | 61 |
+| Mong Kok | 57 |
+| Tsim Sha Tsui | 48 |
+| Sham Shui Po | 10 |
+
+**Business Insight**
+The market is highly concentrated in Kwun Tong, Mong Kok, and Tsim Sha Tsui. Although Sham Shui Po has substantially lower competition, its small market size may indicate weaker customer demand for Japanese cuisine.
+
+## 5.2 Dashboard 2: District Competition Analysis
+<img width="1516" height="874" alt="image" src="https://github.com/user-attachments/assets/d82d06fe-259a-459c-9736-2d903c48b869" />
+
+The second dashboard focuses on evaluating competitive intensity across districts.
+
+**Rating Distribution Heatmap**  
+A heatmap was used to visualize the number of restaurants within each rating category across districts.Key findings:
+- Tsim Sha Tsui contains the highest concentration of restaurants rated 4.0 and above.
+- Mong Kok has a large number of restaurants but also displays a wider spread of ratings.
+- Sham Shui Po has fewer highly rated restaurants overall.
+
+This suggests that customer expectations and service standards may be higher in Tsim Sha Tsui.
+
+**Strong Competitor Comparison**  
+A bar chart was used to compare the number of strong competitors across districts.
+| District | Strong Competitors |
+| --- | --- |
+| Mong Kok | 5 |
+| Kwun Tong | 3 |
+| Tsim Sha Tsui | 3 |
+| Sham Shui Po | 0 |
+
+Although Mong Kok contains the largest number of strong competitors, this should be interpreted alongside its larger market size.
+
+**Competitor Location Map**  
+Strong competitors are highlighted in red on the district map.This visualization reveals that:
+- Strong competitors cluster around major commercial and shopping areas.
+- Mong Kok contains several closely positioned strong competitors.
+- Tsim Sha Tsui also contains multiple premium-performing restaurants concentrated within a relatively small area.
+- Kwun Tong contains fewer high-performing competitors despite having the largest number of restaurants.
+
+**Business Insight**  
+Mong Kok appears to be the most competitive district due to the presence of multiple established and highly reviewed restaurants. In contrast, Kwun Tong exhibits a lower concentration of strong competitors despite its large restaurant population, suggesting potential market opportunities.
+
+## 5.3 Dashboard 3: Pricing Strategy Analysis
+<img width="1516" height="874" alt="image" src="https://github.com/user-attachments/assets/ab62329a-51d5-42cd-840e-b95e82b09820" />
+
+The final dashboard examines the relationship between price positioning and customer response.
+
+**Data Limitation**  
+Price information was available for only 41 of the 176 restaurants collected from Google Places API.Therefore, pricing-related findings should be interpreted as indicative rather than conclusive.
+
+**Price Segment Distribution**  
+A stacked bar chart was used to compare the number of restaurants across different price segments.Key observations:
+- Most restaurants in Mong Kok and Kwun Tong are positioned within the medium-price ($$) segment.
+- Tsim Sha Tsui is the only district containing a noticeable number of higher-priced ($$$ and $$$$) restaurants.
+- Very few restaurants are categorized as low-price ($).
+
+This suggests that Tsim Sha Tsui may be more capable of supporting premium pricing strategies.
+
+**Average Review Count by Price Segment and District**  
+A heatmap was used to analyze customer engagement across different price levels. Notable findings include:
+- In Tsim Sha Tsui, higher-priced restaurants ($$$) receive substantially more reviews than medium-priced restaurants ($$).
+- Mong Kok's medium-priced restaurants generate the highest average review counts among all observed categories.
+- Expensive restaurants do not necessarily attract fewer customers.
+
+**Average Rating by Price Segment and District**  
+A second heatmap was used to compare customer satisfaction across price segments.Key observations:
+- Higher-priced restaurants generally maintain ratings above 4.0.
+- Tsim Sha Tsui's premium restaurants achieve both high ratings and high customer engagement.
+- Medium-priced restaurants remain competitive and consistently achieve acceptable ratings across districts.
+
+**Business Insight**  
+The results suggest that premium pricing strategies may be more viable in Tsim Sha Tsui, where customers appear willing to engage with higher-priced restaurants. However, medium-price positioning remains the dominant market strategy across Kowloon and represents the most established segment.
+
+## 5.4 Summary of Visualization Findings
+The dashboards reveal three major patterns:
+1. Mong Kok has the highest competitive intensity, with the largest concentration of strong competitors and customer engagement.
+2. Kwun Tong offers a relatively attractive balance between market size and competitive pressure, containing many restaurants but fewer strong competitors.
+3. Tsim Sha Tsui demonstrates the strongest support for premium pricing, with higher-priced restaurants achieving both strong ratings and substantial customer engagement.
+
+These findings provide the foundation for the final business recommendations regarding location selection and pricing strategy.
+
 # 6. Business Recommendations
 Based on the market analysis, competitor assessment, and pricing evaluation, the recommended district for expansion is **Kwun Tong**, with a **medium-price ($$) positioning strategy**.
 
@@ -236,17 +355,6 @@ The study focused on four selected districts in Kowloon and may not represent th
 
 # Final Conclusion
 The analysis indicates that **Kwun Tong represents the most attractive expansion opportunity among the districts examined**, offering a large customer base while facing relatively lower competitive pressure from established high-performing restaurants.Given current market conditions, a **medium-price ($$) Japanese restaurant positioning strategy** is recommended. This approach aligns with prevailing consumer preferences while minimizing the risks associated with entering highly competitive premium markets.Although additional factors such as rental costs and demographic information should be considered before making a final investment decision, the findings provide a data-driven foundation for management's expansion planning.
-
-
-
-
-
-
-
-
-
-
-
 
 
 
