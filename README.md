@@ -1,7 +1,5 @@
 # Project 2: Analysis of the Japanese Restaurant Market in Kowloon
 
-**Analysis tools:** Python + Google Places API + Tableau Public  
-
 ## Executive Summary
 This project analyzes the Japanese restaurant market across four major Kowloon districts (Mong Kok, Tsim Sha Tsui, Kwun Tong, and Sham Shui Po) to support a restaurant group’s expansion decision regarding site selection and pricing strategies.
 
