@@ -3,9 +3,7 @@
 
 ---
 
-### **Featured Projects**
-
-#### **1. Divvy Trip Analysis**
+## 1. Divvy Trip Analysis
 - **Problem to Solve:** A bike-share company needed to convert casual riders into profitable annual members.
 - **The Solution:** Analyzed **5.7 million ride records** using SQL and R to find behavioral differences.
 - **Key Insight:** Discovered a distinct **"Commuter vs. Explorer"** split. Members use bikes for 8 AM/5 PM commutes, while Casual users ride them for weekend leisure.
@@ -13,13 +11,13 @@
 - **Tools:** `SQL (MySQL)` `R (ggplot2)` `R Markdown`
 - [**View Project Repository**](https://github.com/leerichk/DA_portfolio_project/tree/Project-1-Divvy-Trip-Analysis)
 
-#### **2. Superstore Sales Performance Analysis**
-- **Problem to Solve:** Management needs to understand the sales performance.
-- **The Solution:** Built an interactive **Tableau Dashboard** to analyze 4 years of sales data.
-- **Key Insight:** Identified a **"Concentration Risk"**—38% of revenue relied on just two product sub-categories (Phones & Chairs).
-- **Recommendation:** Prioritize ensuring the resilience of the supply chain for these popular products and expand marketing in potential regions.
-- **Tools:** `Excel (Pivot Tables)` `Tableau` `Data Cleaning`
-- [**View Project Repository**](https://github.com/leerichk/DA_portfolio_project/tree/Project-2-Superstore-Sales-Performance-Analysis) | [**View Dashboard**](https://public.tableau.com/app/profile/eric.lee4715/viz/SalesPerformanceAnalysis20152018/Overview?publish=yes)
+## 2. Japanese Restaurant Market in Kowloon
+- **Problem to Solve:** A restaurant group lacked data to choose the best Kowloon district and pricing for a new Japanese restaurant.
+- **The Solution:** Analyzed data from 176 Japanese restaurants via Google Places API and created Tableau dashboards.
+- **Key Insight:** Mong Kok had the highest competition; Tsim Sha Tsui supported premium pricing; Kwun Tong offered a large market with fewer strong competitors.
+- **Recommendation:** Open the new restaurant in Kwun Tong with a medium-price ($$) strategy to balance demand and risk.
+- **Tools:** `Python (Pandas, Requests)` `Google Places API` `Tableau` `Jupyter Notebook` `CSV`
+- [**View Project Repository**](https://github.com/leerichk/DA_portfolio_project/tree/Project-2-Japanese-Restaurant-Market-in-Kowloon) | [**View Dashboard**](https://public.tableau.com/app/profile/eric.lee4715/viz/JapaneseRestaurantsinKowloon/1?publish=yes)
 
 ---
 
