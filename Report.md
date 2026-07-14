@@ -236,7 +236,7 @@ A bar chart was used to compare market saturation among districts.
 The market is highly concentrated in Kwun Tong, Mong Kok, and Tsim Sha Tsui. Although Sham Shui Po has substantially lower competition, its small market size may indicate weaker customer demand for Japanese cuisine.
 
 ## 5.2 Dashboard 2: District Competition Analysis
-<img width="1516" height="874" alt="image" src="https://github.com/user-attachments/assets/d82d06fe-259a-459c-9736-2d903c48b869" />
+<img width="1516" height="874" alt="image" src="/dashboard/competitor_analysis.jpg" />
 
 The second dashboard focuses on evaluating competitive intensity across districts.
 
@@ -270,7 +270,7 @@ Strong competitors are highlighted in red on the map. This visualization shows:
 Mong Kok appears to be the most competitive district due to the presence of multiple established and highly reviewed restaurants. In contrast, despite the large number of restaurants in Kwun Tong, the concentration of strong competitors is low, indicating potential market opportunities.
 
 ## 5.3 Dashboard 3: Pricing Strategy Analysis
-<img width="1516" height="874" alt="image" src="https://github.com/user-attachments/assets/ab62329a-51d5-42cd-840e-b95e82b09820" />
+<img width="1516" height="874" alt="image" src="/dashboard/pricing_strategy.jpg" />
 
 The final dashboard examines the relationship between price positioning and customer response.
 
