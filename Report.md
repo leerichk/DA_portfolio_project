@@ -193,7 +193,7 @@ Sham Shui Po faces the least competitive pressure, but limited customer engageme
 To transform the cleaned dataset into actionable business insights, three interactive dashboards were developed using Tableau. Each dashboard focuses on a different aspect of the market: overall market conditions, competitive landscape, and pricing strategy.
 
 ## 5.1 Dashboard 1: Market Overview
-<img width="1516" height="874" alt="image" src="https://github.com/user-attachments/assets/784824e5-2c88-470b-9cf0-093004d63818" />
+<img width="1516" height="874" alt="image" src="/dashboard/market_overview.jpg" />
 
 The Market Overview dashboard provides a high-level summary of the Japanese restaurant market in Kowloon.
 
