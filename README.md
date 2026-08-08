@@ -9,7 +9,7 @@
 - **Key Insight:** The new page had a lower conversion rate than the old page. The result was not statistically significant, and performance varied across countries.
 - **Recommendation:** Do not launch the new landing page company-wide. Keep the old page and continue testing alternatives before full implementation.
 - **Tools:** `R` for statistical analysis and visualization, `SQL` for data cleaning and preparation.
-- [**View Project Repository**](https://github.com/leerichk/DA_portfolio_project/tree/Project-1-Divvy-Trip-Analysis)
+- [**View Project Repository**](https://github.com/leerichk/DA_portfolio_project/tree/Project-1-E-commerce-A/B-Test)
 
 ## 2. Japanese Restaurant Market in Kowloon
 - **Problem to Solve:** A restaurant group lacked data to choose the best Kowloon district and pricing for a new Japanese restaurant.
