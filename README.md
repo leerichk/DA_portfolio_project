@@ -15,4 +15,4 @@ Based on the experimental evidence, **the company should retain the old landing 
 
 For the complete analysis, including data preparation, statistical testing, recommendations and limitations, see the full R Markdown report:
 
-[View Full Analysis Report](./report/ab_testing_report.html)
+[View Full Analysis Report](./report/ab_test.pdf)
