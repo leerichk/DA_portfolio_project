@@ -1,0 +1,463 @@
+---
+title: "E-commerce A/B Test Landing Page Conversion Rate Analysis"
+author: "Eric Lee"
+output:
+  pdf_document:
+    latex_engine: xelatex
+  html_document: default
+---
+
+
+```{r include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(DBI)
+library(RMariaDB)
+library(tidyverse)
+library(janitor)
+library(scales)
+library(knitr)
+```
+
+
+# 1. Business Background
+## 1.1 Background
+An e-commerce company developed a new landing page to improve customer conversion rates. Before replacing the existing website, management wanted to determine if the new design would truly improve user conversion rates. To this end, the company conducted a controlled A/B test, randomly assigning users to either the old landing page (control group) or the new landing page (treatment group). The goal of this analysis is to evaluate the experimental results and, based on the data, recommend whether the new landing page should be rolled out across the entire website.
+
+## 1.2 Stakeholders
+The primary stakeholders include:
+
+- **Product Management Team**, responsible for deciding whether to launch the new landing page.
+
+- **Marketing Team**, interested in improving customer acceptance and conversion performance.
+
+- **Engineering Team**, responsible for implementing the new website if the experiment demonstrates sufficient business value.
+
+## 1.3 Business Questions
+This analysis aims to answer the following questions:
+
+1. Does the new landing page improve the overall conversion rate compared with the old landing page?
+
+2. Are the observed differences statistically and practically significant enough to justify a full rollout of the website?
+
+3. Does the effectiveness of the new landing page vary across different countries?
+
+## 1.4 Analysis Objectives
+The objectives of the project are to:
+
+- Compare the conversion rate between the old and new landing pages.  
+- Evaluate whether the observed difference is statistically significant using hypothesis testing.  
+- Assess whether the improvement is practically meaningful from a business perspective.  
+- Examine conversion performance across different countries.  
+- Provide a data-driven recommendation for management.  
+
+## 1.5 Success Metrics
+The primary KPI is **Conversion Rate**.
+
+Supporting evaluation metrics include:
+
+- Overall Conversion Rate
+
+- Old Landing Page Conversion Rate
+
+- New Landing Page Conversion Rate
+
+- Absolute Difference (Percentage Points)
+
+- Relative Lift (%)
+
+- Statistical Significance (p-value)
+
+- 95% Confidence Interval
+
+# 2. Collect, Prepare and Organize Data
+## 2.1 Data Collection
+The dataset used in this project was obtained from Kaggle and contains the results of an A/B testing experiment conducted by an e-commerce company. The experiment compared user behavior between the old landing page (control group) and the new landing page (treatment group). Two datasets were provided for the experiment:
+
+- **ab_test** - Contains user IDs, experiment time, experiment groups, landing page assignments and conversion outcomes.
+- **countries_ab** - Contains the corresponding country information for each user.
+
+These datasets will be combined to assess whether the effectiveness of the new landing page varies by country.
+
+## 2.2 Data Preparation
+Before performing any statistical analysis, the datasets were cleaned using SQL to ensure data quality and consistency. The following data cleaning steps were performed:
+
+- Removed records where the assigned landing page did not match the assigned treatment group (mismatched records).
+
+- Removed duplicate user IDs to ensure each user appeared only once in the experiment.
+
+- Exported the cleaned dataset as **ab_test_cleaned** for subsequent analysis in R.
+
+After cleaning, the final dataset contained **290,583** valid observations.
+
+## 2.3 Data Organization
+The cleaned A/B testing dataset was imported into R for statistical analysis, while the country dataset was merged using the **id** field to enrich the experiment data with users' geographic information.
+
+The final dataset contains the following variables:
+```{r}
+str <- data.frame(
+  Variable = c("id", "time", "con_treat", "page", "converted", "country"),
+  Description = c("Unique user identifier", 
+                  "Experimental time recorded for each observation", 
+                  "Experiment group (Control or Treatment)", 
+                  "Landing page viewed (old_page or new_page)", 
+                  "Whether the user converted (0 = No, 1 = Yes)", 
+                  "User's country (US, UK or CA)"
+                  )
+  )
+
+kable(str)
+```
+This organized dataset served as the foundation for all subsequent analyses, including conversion rate comparison and hypothesis testing.
+
+```{r}
+
+# MySQL Connection
+con <- dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "e-commerce",
+  host = "127.0.0.1",
+  port = 3306,
+  user = "root",
+  password = "9WtLeR6qIQkIMCK"
+)
+
+# Extract cleaned data tables from MySQL
+df_clean <- dbGetQuery(con, "SELECT * FROM ab_test_cleaned;")
+df_countries <- dbGetQuery(con, "SELECT * FROM countries_ab;")
+
+dbDisconnect(con)
+```
+
+# 3. Analyse Data
+## 3.1 Experiment Summary
+```{r}
+# 1. Calculate Overall Conversion Rate
+overall_summary <- df_clean %>%
+  summarise(
+    total_users = n(),
+    total_conversions = sum(converted),
+    conversion_rate = total_conversions / total_users
+  )
+
+
+# 2. Calculate the conversion rate for each landing page.
+landing_page_summary <- df_clean %>%
+  group_by(page) %>%
+  summarise(
+    total_users = n(),
+    total_conversions = sum(converted),
+    conversion_rate = total_conversions / total_users
+  )
+```
+
+```{r}
+lift_analysis <- landing_page_summary %>%
+  select(page, conversion_rate) %>%
+  pivot_wider(names_from = page, values_from = conversion_rate) %>%
+  mutate(
+    absolute_difference = new_page - old_page,
+    relative_lift = (new_page - old_page) / old_page
+  )
+
+lift_summary <- lift_analysis %>%
+  mutate(
+    old_page = percent(old_page, accuracy = 0.01),
+    new_page = percent(new_page, accuracy = 0.01),
+    absolute_difference = paste0(round(absolute_difference * 100, 2), " pp"),
+    relative_lift = percent(relative_lift, accuracy = 0.01)
+  )
+```
+
+```{r}
+test_data <- landing_page_summary %>%
+  mutate(page = factor(page, levels = c("old_page", "new_page"))) %>%
+  arrange(page)
+
+ab_prop_test <- with(
+  test_data,
+  prop.test(
+    x = total_conversions,
+    n = total_users,
+    correct = FALSE
+  )
+)
+```
+
+```{r}
+# Count how many users are in each group
+df_group <- df_clean %>%
+  group_by(con_treat) %>%
+  summarise(users = n()) %>%
+  mutate(allocation_ratio = users / sum(users)) %>%
+  arrange(con_treat)
+
+kable(df_group)
+```
+
+```{r include=FALSE}
+# 1. Merge the data
+df_merged <- df_clean %>%
+  left_join(df_countries, by = "id")
+
+stopifnot(nrow(df_clean) == nrow(df_merged))
+sum(is.na(df_merged$country))
+
+country_allocation <- df_merged %>%
+  tabyl(country, con_treat) %>%
+  adorn_totals("row") %>%
+  adorn_percentages("row") %>%
+  adorn_pct_formatting(digits = 1) %>%
+  adorn_ns()
+```
+
+
+```{r}
+ab_test_summary <- tibble(
+  metric = c(
+    "Overall Conversion Rate",
+    "Old Page Conversion Rate",
+    "New Page Conversion Rate",
+    "Absolute Difference",
+    "Relative Lift",
+    "P-value",
+    "95% Confidence Interval"
+  ),
+  value = c(
+    percent(overall_summary$conversion_rate, accuracy = 0.01),
+    percent(lift_analysis$old_page, accuracy = 0.01),
+    percent(lift_analysis$new_page, accuracy = 0.01),
+    paste0(round(lift_analysis$absolute_difference * 100, 2), " pp"),
+    percent(lift_analysis$relative_lift, accuracy = 0.01),
+    round(ab_prop_test$p.value, 4),
+    paste0(
+      round(ab_prop_test$conf.int[1] * 100, 2),
+      " pp to ",
+      round(ab_prop_test$conf.int[2] * 100, 2),
+      " pp"
+    )
+  )
+)
+
+kable(ab_test_summary)
+```
+The cleaned dataset contains 290,583 users, with an almost equal allocation between the control and treatment groups. This balanced distribution indicates that the experiment was properly randomised, allowing a fair comparison between the two landing pages.
+
+## 3.2 Conversion Rate Analysis
+### Objective
+The main objective of this analysis is to evaluate whether the new landing page can improve the conversion rate compared to the old landing page.
+
+### Conversion Rate Comparison
+The cleaned dataset contains **290,583** users, of which **34,753** completed a conversion, resulting in an **overall conversion rate of 11.96%**.
+
+The conversion performance of the two landing pages is summarized below.
+
+
+```{r}
+chart_data <- df_merged %>%
+  group_by(page) %>%
+  summarise(
+    conversion_rate = sum(converted) / n(),
+    .groups = "drop"
+  )
+
+chart_data$page <- factor(chart_data$page, levels = c("old_page", "new_page"))
+
+p1 <- ggplot(chart_data, aes(x = page, y = conversion_rate)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.6) +
+  geom_text(
+    aes(label = percent(conversion_rate, accuracy = 0.01)),
+    position = position_dodge(width = 0.7),
+    vjust = -0.5,
+    size = 4
+  ) +
+  scale_y_continuous(labels = percent_format(accuracy = 1), limits = c(0, 0.14)) +
+  labs(
+    title = "Conversion Rate Comparsion by Landing Page",
+    x = "Page",
+    y = "Conversion Rate (%)",
+  ) +
+  theme_minimal(base_size = 12)
+
+print(p1)
+```
+
+```{r}
+kable(landing_page_summary)
+```
+
+The new landing page resulted in an **absolute decrease of 0.16 percentage points**, equivalent to a **relative decline of 1.33%** compared with the old landing page.
+
+### Explanation
+The results showed that the new landing page did not perform better than the old design. Its conversion rate was 11.88%, while the old landing page's conversion rate was 12.04%.
+
+This means an absolute decrease of 0.16 percentage points in the conversion rate, equivalent to a relative decrease of 1.33%. In other words, users viewing the new landing page were slightly less likely to convert than those viewing the old one.
+
+However, these findings only describe the differences observed in the sample. Hypothesis testing is still needed to determine whether the observed decrease is statistically significant or simply due to random sampling error.
+
+## 3.3 Hypothesis Testing
+### Objective
+The above analysis showed a slight difference in conversion rates between the two landing pages, but did not indicate whether this difference was statistically significant. Therefore, hypothesis testing was conducted to determine whether the observed difference was due to the new landing page or simply random sampling error.
+
+### Hypothesis
+The hypotheses for this A/B test were defined as follows:
+
+- **Null Hypothesis (H₀)**: The new landing page has the same conversion rate as the old landing page.
+
+- **Alternative Hypothesis (H₁)**: The new landing page has a different conversion rate from the old landing page.
+
+### Testing Results
+```{r}
+hypothesis_tesing <- data.frame(
+  Metric = c("p-value", "95% CI"),
+  Result = c("0.1901",
+             "-0.08 to 0.39 percentage points")
+  )
+
+kable(hypothesis_tesing)
+```
+
+### Explanation
+The hypothesis test produced a **p-value of 0.1901**, which is greater than the commonly used significance level of 0.05. Therefore, there is **insufficient statistical evidence to reject the null hypothesis**.
+
+Furthermore, the **95% confidence interval ranges from -0.08 to 0.39 percentage points**, which includes zero. This indicates that the true difference in conversion rates could be slightly negative, zero, or slightly positive. In other words, the observed difference may simply be the result of random variation rather than an improvement introduced by the new landing page.
+
+### Business Implication
+Although the new landing page aims to improve user conversion rates, the experiments did not provide sufficient evidence to show that it is more effective than the old design.
+
+Based on the results, there is no statistical basis to support replacing the old landing page with the new version. Before investing engineering resources for a full rollout, management should consider conducting more experiments, testing other page designs, or collecting more data to obtain more convincing evidence.
+
+
+## 3.4 Country Analysis
+### Objective
+To further evaluate the performance of the new landing page, the cleaned A/B testing dataset was merged with the country dataset using the **id** field. This analysis examines whether the conversion performance of the new landing page was consistent across different geographic markets.
+
+### Country Distribution
+The experiment included users from three countries, with the majority of participants coming from the USA.
+
+```{r}
+table_1 <- df_merged %>%
+  group_by(country) %>%
+  summarise(
+    Users = n(),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Share = percent(Users / sum(Users), accuracy = 0.01),
+    Users = comma(Users)
+  ) %>%
+  rename(Country = country)
+
+kable(table_1)
+```
+When interpreting the overall experimental results, the large proportion of US users should be considered, as the overall conversion rate is mainly influenced by the behavior of users in that market.
+
+### Overall Conversion Rate by Country
+The overall conversion rates for each country are shown below.
+
+```{r}
+table_2 <- df_merged %>%
+  group_by(country) %>%
+  summarise(
+    conversion_rate = mean(converted),
+    .groups = "drop"
+  ) %>%
+  rename(Country = country, `Conversion Rate` = conversion_rate)
+
+kable(table_2)
+```
+Among the three countries, the UK recorded the highest overall conversion rate, while Canada showed the lowest.
+
+### Conversion Rate Comparison within Each Country
+The conversion rates of the old and new landing pages were compared separately within each country.
+
+```{r}
+chart_data <- df_merged %>%
+  group_by(country, page) %>%
+  summarise(
+    conversion_rate = sum(converted) / n(),
+    .groups = "drop"
+  )
+
+p2 <- ggplot(chart_data, aes(x = country, y = conversion_rate, fill = page)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.6) +
+  geom_text(
+    aes(label = percent(conversion_rate, accuracy = 0.01)),
+    position = position_dodge(width = 0.7),
+    vjust = -0.5,
+    size = 3.8
+  ) +
+  scale_y_continuous(labels = percent_format(accuracy = 1), limits = c(0, 0.16)) +
+  scale_fill_manual(
+    values = c("old_page" = "#A0AEC0", "new_page" = "#3182CE"),
+    labels = c("old_page" = "Old Page", "new_page" = "New Page")
+  ) +
+  labs(
+    title = "Conversion Rate by Country: Old vs New",
+    x = "Country",
+    y = "Conversion Rate",
+    fill = "Page Version"
+  ) +
+  theme_minimal(base_size = 12)
+
+print(p2)
+```
+
+```{r}
+table_3 <- df_merged %>%
+  group_by(country, page) %>%
+  summarise(
+    conversion_rate = mean(converted),
+    .groups = "drop"
+  ) %>%
+  pivot_wider(names_from = page, values_from = conversion_rate) %>%
+  mutate(
+    Old = percent(old_page, accuracy = 0.01),
+    New = percent(new_page, accuracy = 0.01),
+    pp_diff = (new_page - old_page) * 100,
+    Difference = sprintf("%+.2f pp", pp_diff)
+  ) %>%
+  transmute(
+    Country = country,
+    Old,
+    New,
+    Difference
+  )
+
+kable(table_3)
+```
+
+### Explanation
+The effectiveness of the new landing page was **not consistent across countries**.
+
+- **USA**, which accounted for over **70%** of all users, recorded a **0.22 pp** decrease in conversion rate with the new landing page.
+- **UK** was the only market where the new landing page showed a slight improvement, increasing the conversion rate by **0.11 pp**.
+- **Canada** experienced the largest decline in conversion rate, with the new landing page performing **0.69 pp** lower than the old version.
+
+Overall, the country-level analysis provides **no clear evidence that the new landing page consistently improves conversion performance across different markets**. Since conversion rates also declined in the largest user group (USA), these findings further support the conclusion that, based on the current experimental results, a full rollout of the new landing page is not recommended.
+
+## 4. Business Recommendations
+This A/B test aimed to determine whether a new landing page should be deployed on an e-commerce website. Based on the analysis, the experiment did not provide sufficient evidence to support a full deployment of the new landing page. Although the conversion rates of the two landing pages differed slightly, the conversion rate of the new landing page (11.88%) was lower than the old landing page (12.04%), representing a decrease of 0.16%. Furthermore, the p-value for the hypothesis test was 0.1901, and the 95% confidence interval included zero, indicating that the observed difference was not statistically significant. Analysis at the country level also showed inconsistent performance across different markets. Conversion rates increased slightly in the UK, while both Canada and the USA saw decreases. Since USA users comprised over 70% of the experimental population, the decline in this market has the greatest impact on the overall results. Based on current evidence, the old landing page should be retained, and a full rollout of a new landing page is not recommended at this stage.
+
+Although the current experiment did not demonstrate an improvement in conversion performance, it provides valuable insights for future optimization. The following actions are recommended:
+
+**1. Retain the Old Landing Page**
+The old landing page should remain in production until future experiments demonstrate a statistically significant improvement in conversion performance.
+
+**2. Conduct User Segmentation Analysis**
+Future experiments could segment users based on device type, traffic source, or whether they are new or returning visitors. Different user groups may react differently to the same landing page, providing opportunities for more targeted optimization.
+
+**3. Evaluate Business Impact Before Deployment**
+Even if future experiments significantly improve conversion rates, management should assess whether the 
+expected new revenue is sufficient to offset the implementation costs required for full deployment. Business decisions should consider both statistical significance and commercial value.
+
+## 5. Limitations
+This analysis has several limitations that should be considered when studying the findings.
+
+First, the dataset only includes three user attributes (landing page, conversion results, and country), limiting the ability to conduct more detailed user segmentation analysis. Other variables, such as device type, traffic source, or customer status (new or returning users), can provide deeper insights into user behavior.
+
+Second, although the dataset includes a time field, it does not contain a complete timestamp of the experiment. Therefore, it is difficult to assess time effects, such as whether the new landing page performed differently during the experiment.
+
+Finally, this experiment only evaluated a single version of the redesigned landing page. Future research could compare multiple designs to determine which design elements contributed most effectively to improving conversion rates.
+
+## 6. Conclusion
+Based on the experimental results, the new landing page should not be deployed across the website. The observed decrease in conversion rate, together with the lack of statistical significance, indicates that the redesign does not currently provide sufficient business value to justify the implementation cost. Instead, the company should retain the old landing page while continuing to optimize and validate new design variations through additional A/B testing.
