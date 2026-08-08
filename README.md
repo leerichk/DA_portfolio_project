@@ -1,12 +1,12 @@
-# Project 2: Analysis of the Japanese Restaurant Market in Kowloon
+# Project 1: E-commerce A/B Test Landing Page Conversion Rate Analysis
 
 ## Executive Summary
-This project analyzes the Japanese restaurant market across four major Kowloon districts (Mong Kok, Tsim Sha Tsui, Kwun Tong, and Sham Shui Po) to support a restaurant group’s expansion decision regarding site selection and pricing strategies.
+An e-commerce company developed a new landing page and conducted A/B testing to determine if it could significantly improve customer conversion rates, thus justifying the replacement of the old page.
 
-Using the Google Places API, data from 176 Japanese restaurants were collected and analyzed based on customer ratings, number of reviews, pricing information, and geographic distribution. Interactive dashboards were developed in Tableau to evaluate market saturation, competitive intensity, and pricing patterns.
+The analysis used **290,583** users and compared conversion performance between the old and new landing pages. The old landing page achieved a conversion rate of **12.04%**, while the new landing page achieved **11.88%**, representing a 0.16 percentage point decrease and a 1.33% relative decline.
 
-The analysis shows that Mong Kok has the greatest competitive pressure, with the largest concentration of established high-performing restaurants. Tsim Sha Tsui demonstrates the strongest support for premium pricing, with higher-priced restaurants typically achieving higher customer satisfaction and ratings. Kwun Tong, on the other hand, offers a large market size with relatively fewer strong competitors, providing a more balanced market environment for new entrants.
+Hypothesis testing produced a **p-value of 0.1901**, with a **95% confidence interval of -0.08 to 0.39 percentage points**. Since the p-value was greater 0.05 and the confidence interval included zero, there was insufficient statistical evidence to conclude that the new landing page significantly improved conversion rates.
 
-Based on the findings, Kwun Tong is recommended as the preferred expansion location. A medium-price ($$) positioning strategy is also recommended, as it represents the most important and sustainable market segment across Kowloon.
+Country-level analysis also showed inconsistent results. The new landing page performed slightly better in the UK (+0.11 pp), but conversion rates decreased in Canada (-0.69 pp) and the USA (-0.22 pp). As the USA represented approximately **70% of the total users** in the experiment, its decline was particularly relevant to the overall result.
 
-Although this study did not include other factors such as rental costs, demographics, and foot traffic, the findings provide a data-driven basis for assessing market opportunities and mitigating expansion risks.
+Based on the experimental evidence, **the company should retain the old landing page rather than fully rollout the new version**. Further A/B testing should be conducted with alternative designs before investing more engineering resources in a site-wide deployment.
