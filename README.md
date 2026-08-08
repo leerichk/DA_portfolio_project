@@ -10,3 +10,8 @@ Hypothesis testing produced a **p-value of 0.1901**, with a **95% confidence int
 Country-level analysis also showed inconsistent results. The new landing page performed slightly better in the UK (+0.11 pp), but conversion rates decreased in Canada (-0.69 pp) and the USA (-0.22 pp). As the USA represented approximately **70% of the total users** in the experiment, its decline was particularly relevant to the overall result.
 
 Based on the experimental evidence, **the company should retain the old landing page rather than fully rollout the new version**. Further A/B testing should be conducted with alternative designs before investing more engineering resources in a site-wide deployment.
+
+## Full Report
+
+For the complete analysis, including data preparation, statistical testing, recommendations and limitations, see the full R Markdown report:
+[View Full Analysis Report](./report/ab_testing_report.html)
