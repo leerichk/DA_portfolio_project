@@ -3,12 +3,12 @@
 
 ---
 
-## 1. Divvy Trip Analysis
-- **Problem to Solve:** A bike-share company needed to convert casual riders into profitable annual members.
-- **The Solution:** Analyzed **5.7 million ride records** using SQL and R to find behavioral differences.
-- **Key Insight:** Discovered a distinct **"Commuter vs. Explorer"** split. Members use bikes for 8 AM/5 PM commutes, while Casual users ride them for weekend leisure.
-- **Recommendation:** Launch a location-based ad campaign at "Casual Hotspots" promoting the utility of commuting.
-- **Tools:** `SQL (MySQL)` `R (ggplot2)` `R Markdown`
+## 1. E-commerce A/B Test
+- **Problem to Solve:** Determine whether the new landing page improves conversion rate enough to justify replacing the existing page on the e-commerce website.
+- **The Solution:** Performed A/B test analysis in R, comparing conversion rates via hypothesis testing and country-level analysis.
+- **Key Insight:** The new page had a lower conversion rate than the old page. The result was not statistically significant, and performance varied across countries.
+- **Recommendation:** Do not launch the new landing page company-wide. Keep the old page and continue testing alternatives before full implementation.
+- **Tools:** `R` for statistical analysis and visualization, `SQL` for data cleaning and preparation.
 - [**View Project Repository**](https://github.com/leerichk/DA_portfolio_project/tree/Project-1-Divvy-Trip-Analysis)
 
 ## 2. Japanese Restaurant Market in Kowloon
