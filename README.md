@@ -4,7 +4,7 @@
 ---
 
 ## 1. E-commerce A/B Test
-- **Problem to Solve:** Determine whether the new landing page improves conversion rate enough to justify replacing the existing page on the e-commerce website.
+- **Problem to Solve:** Determine whether the new landing page improves conversion rate enough to replace the old page on the e-commerce website.
 - **The Solution:** Performed A/B test analysis in R, comparing conversion rates via hypothesis testing and country-level analysis.
 - **Key Insight:** The new page had a lower conversion rate than the old page. The result was not statistically significant, and performance varied across countries.
 - **Recommendation:** Do not launch the new landing page company-wide. Keep the old page and continue testing alternatives before full implementation.
