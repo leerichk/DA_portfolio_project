@@ -360,15 +360,15 @@ Rate Analysis</h1>
 <h1>1. Business Background</h1>
 <div id="background" class="section level2">
 <h2>1.1 Background</h2>
-<p>An e-commerce company developed a new landing page to improve
-customer conversion rates. Before replacing the existing website,
-management wanted to determine if the new design would truly improve
-user conversion rates. To this end, the company conducted a controlled
-A/B test, randomly assigning users to either the old landing page
-(control group) or the new landing page (treatment group). The goal of
-this analysis is to evaluate the experimental results and, based on the
-data, recommend whether the new landing page should be rolled out across
-the entire website.</p>
+<p>An e-commerce company developed a new landing page because they want
+to improve the conversion rate of customers. Before they replace the
+existing website, the management wants to know if the new design can
+truly improve user conversion rates. Therefore, the company conducted a
+controlled A/B testing. In this test, they randomly assigned users into
+two groups, the old landing page (control group) and the new landing
+page (treatment group). In conclusion, the goal of this analysis is to
+evaluate the experimental results, and people can use the data to decide
+whether the new landing page should be used on the whole website.</p>
 </div>
 <div id="stakeholders" class="section level2">
 <h2>1.2 Stakeholders</h2>
@@ -596,22 +596,6 @@ below.</p>
 <table>
 <thead>
 <tr class="header">
-<th align="right">total_users</th>
-<th align="right">total_conversions</th>
-<th align="right">conversion_rate</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="right">290583</td>
-<td align="right">34753</td>
-<td align="right">0.1195975</td>
-</tr>
-</tbody>
-</table>
-<table>
-<thead>
-<tr class="header">
 <th align="left">page</th>
 <th align="right">total_users</th>
 <th align="right">total_conversions</th>
@@ -696,26 +680,26 @@ page has a different conversion rate from the old landing page.</p></li>
 <div id="explanation-1" class="section level3">
 <h3>Explanation</h3>
 <p>The hypothesis test produced a <strong>p-value of 0.1901</strong>,
-which is greater than the commonly used significance level of 0.05.
+and it is greater than the commonly used significance level of 0.05.
 Therefore, there is <strong>insufficient statistical evidence to reject
 the null hypothesis</strong>.</p>
-<p>Furthermore, the <strong>95% confidence interval ranges from -0.08 to
-0.39 percentage points</strong>, which includes zero. This indicates
-that the true difference in conversion rates could be slightly negative,
-zero, or slightly positive. In other words, the observed difference may
-simply be the result of random variation rather than an improvement
-introduced by the new landing page.</p>
+<p>Furthermore, the <strong>95% confidence interval is from -0.08 to
+0.39 percentage points</strong>, and it includes zero. This shows that
+the true difference in conversion rates can be slightly negative, zero,
+or slightly positive. In other words, the observed difference may just
+be the result of random variation. It is not necessarily an improvement
+caused by the new landing page.</p>
 </div>
 <div id="business-implication" class="section level3">
 <h3>Business Implication</h3>
 <p>Although the new landing page aims to improve user conversion rates,
-the experiments did not provide sufficient evidence to show that it is
+the experiments did not provide sufficient evidence to prove that it is
 more effective than the old design.</p>
 <p>Based on the results, there is no statistical basis to support
 replacing the old landing page with the new version. Before investing
-engineering resources for a full rollout, management should consider
-conducting more experiments, testing other page designs, or collecting
-more data to obtain more convincing evidence.</p>
+engineering resources for a full rollout, management should conduct more
+experiments, test other page designs, or collect more data to get more
+convincing evidence.</p>
 </div>
 </div>
 <div id="country-analysis" class="section level2">
@@ -855,63 +839,66 @@ a full rollout of the new landing page is not recommended.</p>
 deployed on an e-commerce website. Based on the analysis, the experiment
 did not provide sufficient evidence to support a full deployment of the
 new landing page. Although the conversion rates of the two landing pages
-differed slightly, the conversion rate of the new landing page (11.88%)
-was lower than the old landing page (12.04%), representing a decrease of
-0.16%. Furthermore, the p-value for the hypothesis test was 0.1901, and
-the 95% confidence interval included zero, indicating that the observed
-difference was not statistically significant. Analysis at the country
-level also showed inconsistent performance across different markets.
-Conversion rates increased slightly in the UK, while both Canada and the
-USA saw decreases. Since USA users comprised over 70% of the
-experimental population, the decline in this market has the greatest
-impact on the overall results. Based on current evidence, the old
-landing page should be retained, and a full rollout of a new landing
-page is not recommended at this stage.</p>
+had a slight difference, the conversion rate of the new landing page
+(11.88%) was lower than the old landing page (12.04%), which is a
+decrease of 0.16%. Furthermore, the p-value for the hypothesis test was
+0.1901, and the 95% confidence interval included zero. This shows that
+the observed difference was not statistically significant. In addition,
+the analysis at the country level also showed inconsistent performance
+across different markets. For example, conversion rates increased
+slightly in the UK, while both Canada and the USA had decreases. Since
+USA users made up over 70% of the experimental population, the decline
+in this market has the greatest impact on the overall results. Based on
+current evidence, the company must retain the old landing page, and a
+full rollout of a new landing page is not recommended at this stage.</p>
 <p>Although the current experiment did not demonstrate an improvement in
 conversion performance, it provides valuable insights for future
-optimization. The following actions are recommended:</p>
-<p><strong>1. Retain the Old Landing Page</strong> The old landing page
-should remain in production until future experiments demonstrate a
-statistically significant improvement in conversion performance.</p>
-<p><strong>2. Conduct User Segmentation Analysis</strong> Future
-experiments could segment users based on device type, traffic source, or
-whether they are new or returning visitors. Different user groups may
-react differently to the same landing page, providing opportunities for
-more targeted optimization.</p>
-<p><strong>3. Evaluate Business Impact Before Deployment</strong> Even
-if future experiments significantly improve conversion rates, management
-should assess whether the expected new revenue is sufficient to offset
-the implementation costs required for full deployment. Business
-decisions should consider both statistical significance and commercial
-value.</p>
+optimization. Therefore, there are three recommended actions:</p>
+<p><strong>1. Retain the Old Landing Page</strong></p>
+<p>The company should keep the old landing page in production until
+future experiments demonstrate a statistically significant improvement
+in conversion performance.</p>
+<p><strong>2. Conduct User Segmentation Analysis</strong></p>
+<p>Future experiments can segment users based on different factors, such
+as device type, traffic source, or whether they are new or returning
+users. Different user groups may react differently to the same landing
+page. As a result, this provides opportunities for more targeted
+optimization.</p>
+<p><strong>3. Evaluate Business Impact Before Deployment</strong></p>
+<p>Even if future experiments significantly improve conversion rates,
+management should assess whether the expected new revenue is sufficient
+to offset the implementation costs required for full deployment. In
+conclusion, business decisions should consider both statistical
+significance and commercial value.</p>
 </div>
 <div id="limitations" class="section level2">
 <h2>5. Limitations</h2>
 <p>This analysis has several limitations that should be considered when
 studying the findings.</p>
-<p>First, the dataset only includes three user attributes (landing page,
-conversion results, and country), limiting the ability to conduct more
+<p>First, the dataset only has three user attributes (landing page,
+conversion results, and country). This limits the ability to do more
 detailed user segmentation analysis. Other variables, such as device
 type, traffic source, or customer status (new or returning users), can
 provide deeper insights into user behavior.</p>
-<p>Second, although the dataset includes a time field, it does not
-contain a complete timestamp of the experiment. Therefore, it is
-difficult to assess time effects, such as whether the new landing page
-performed differently during the experiment.</p>
+<p>Second, although the dataset includes a time field, it does not have
+a complete timestamp of the experiment. Therefore, it is difficult to
+assess time effects, such as whether the new landing page performed
+differently during the experiment.</p>
 <p>Finally, this experiment only evaluated a single version of the
-redesigned landing page. Future research could compare multiple designs
-to determine which design elements contributed most effectively to
-improving conversion rates.</p>
+redesigned landing page. In conclusion, future research can compare
+multiple designs to determine which design elements contributed most
+effectively to improving conversion rates.</p>
 </div>
 <div id="conclusion" class="section level2">
 <h2>6. Conclusion</h2>
 <p>Based on the experimental results, the new landing page should not be
-deployed across the website. The observed decrease in conversion rate,
-together with the lack of statistical significance, indicates that the
-redesign does not currently provide sufficient business value to justify
-the implementation cost. Instead, the company should retain the old
-landing page while continuing to optimize and validate new design
-variations through additional A/B testing.</p>
+deployed across the website. There is an observed decrease in conversion
+rate, and there is also a lack of statistical significance. Therefore,
+this shows that the redesign does not currently provide sufficient
+business value to justify the implementation cost. Instead, the company
+must retain the old landing page. At the same time, we should continue
+to optimize and validate new design variations through additional A/B
+testing.</p>
 </div>
 </div>
 
