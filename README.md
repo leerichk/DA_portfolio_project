@@ -10,3 +10,6 @@ The analysis shows that Mong Kok has the greatest competitive pressure, with the
 Based on the findings, Kwun Tong is recommended as the preferred expansion location. A medium-price ($$) positioning strategy is also recommended, as it represents the most important and sustainable market segment across Kowloon.
 
 Although this study did not include other factors such as rental costs, demographics, and foot traffic, the findings provide a data-driven basis for assessing market opportunities and mitigating expansion risks.
+
+
+[View Full Analysis Report](./report.md)
