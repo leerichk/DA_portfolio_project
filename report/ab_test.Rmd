@@ -2,9 +2,9 @@
 title: "E-commerce A/B Test Landing Page Conversion Rate Analysis"
 author: "Eric Lee"
 output:
-  html_document: default
   pdf_document:
     latex_engine: xelatex
+  html_document: default
 ---
 
 
@@ -317,14 +317,14 @@ kable(hypothesis_tesing)
 ```
 
 ### Explanation
-The hypothesis test produced a **p-value of 0.1901**, and it is greater than the commonly used significance level of 0.05. Therefore, there is **insufficient statistical evidence to reject the null hypothesis**.
+The hypothesis test gave a **p-value of 0.1901**. This is larger than the typical significance level of 0.05. So it is **insufficient statistical evidence to reject the null hypothesis**.
 
-Furthermore, the **95% confidence interval is from -0.08 to 0.39 percentage points**, and it includes zero. This shows that the true difference in conversion rates can be slightly negative, zero, or slightly positive. In other words, the observed difference may just be the result of random variation. It is not necessarily an improvement caused by the new landing page.
+Also, the **95% confidence interval is -0.08 to 0.39 percentage points**, and the interval contains zero. So the actual difference in conversion rates could be slightly negative, zero, or slightly positive. This means that the difference we see could just be due to random chance. The new landing page that we see an improvement may not necessarily.
 
 ### Business Implication
-Although the new landing page aims to improve user conversion rates, the experiments did not provide sufficient evidence to prove that it is more effective than the old design.
+The new landing page is designed to increase the conversion rate of users. However, the experiments we conducted do not give us enough evidence to show that the new landing page is better than the old one.
 
-Based on the results, there is no statistical basis to support replacing the old landing page with the new version. Before investing engineering resources for a full rollout, management should conduct more experiments, test other page designs, or collect more data to get more convincing evidence.
+Based on the results, there is no any statistical reason to replace the old landing page with the new one. Before we put engineering efforts into a full rollout, management should run more experiments, try different page designs, or collect more data to get stronger evidence.
 
 ## 3.4 Country Analysis
 ### Objective
@@ -435,31 +435,32 @@ The effectiveness of the new landing page was **not consistent across countries*
 Overall, the country-level analysis provides **no clear evidence that the new landing page consistently improves conversion performance across different markets**. Since conversion rates also declined in the largest user group (USA), these findings further support the conclusion that, based on the current experimental results, a full rollout of the new landing page is not recommended.
 
 ## 4. Business Recommendations
-This A/B test aimed to determine whether a new landing page should be deployed on an e-commerce website. Based on the analysis, the experiment did not provide sufficient evidence to support a full deployment of the new landing page. Although the conversion rates of the two landing pages had a slight difference, the conversion rate of the new landing page (11.88%) was lower than the old landing page (12.04%), which is a decrease of 0.16%. Furthermore, the p-value for the hypothesis test was 0.1901, and the 95% confidence interval included zero. This shows that the observed difference was not statistically significant.
-In addition, the analysis at the country level also showed inconsistent performance across different markets. For example, conversion rates increased slightly in the UK, while both Canada and the USA had decreases. Since USA users made up over 70% of the experimental population, the decline in this market has the greatest impact on the overall results. Based on current evidence, the company must retain the old landing page, and a full rollout of a new landing page is not recommended at this stage.
+In this A/B test, we want to decide whether we should deploy a new landing page for an e-commerce website. After analysis, we do not have enough evidence from the experiment to support a full deployment of the new landing page. Although the conversion rate of the two landing pages has a slight difference, the conversion rate of the new landing page (11.88%) is lower than the old landing page (12.04%). It is a decrease of 0.16%. Also, the p-value of the hypothesis test is 0.1901, and the 95% confidence interval contains zero. So the difference we see is not statistically significant.
 
-Although the current experiment did not demonstrate an improvement in conversion performance, it provides valuable insights for future optimization. Therefore, there are three recommended actions:
+Also, the analysis at the country level shows that the performance is not consistent across different markets. For example, in the UK, we see a slight increase in the conversion rate. But in Canada and USA, we see a decrease. Since the USA users are over 70% of the experimental population, the decrease in the USA market has the most impact on the overall result. So, with the current evidence, we have to keep the old landing page. It is not recommend a full rollout of a new landing page at this moment.
 
-**1. Retain the Old Landing Page**
+Although we do not see an improvement in the conversion performance from the current experiment, we still get some valuable insights for future optimization. Therefore, there are three recommendations:
 
-The company should keep the old landing page in production until future experiments demonstrate a statistically significant improvement in conversion performance.
+**1. Keep the Old Landing Page**
+
+The company should keep the old landing page in production until the future experiments that show a statistically significant improvement in the conversion performance.
 
 **2. Conduct User Segmentation Analysis**
 
-Future experiments can segment users based on different factors, such as device type, traffic source, or whether they are new or returning users. Different user groups may react differently to the same landing page. As a result, this provides opportunities for more targeted optimization.
+In future experiments, the company can segment users based on different factors, such as device type, traffic source, or new/returning users. Different users may have different reactions to the same landing page. So, the company have opportunities for more targeted optimization.
 
 **3. Evaluate Business Impact Before Deployment**
 
-Even if future experiments significantly improve conversion rates, management should assess whether the expected new revenue is sufficient to offset the implementation costs required for full deployment. In conclusion, business decisions should consider both statistical significance and commercial value.
+Even if the company have significant improvement in the conversion rate from future experiments, management should consider whether the new revenue they expect is enough to cover the implementation cost for full deployment. So, the company should consider both statistical significance and commercial value for business decisions.
 
 ## 5. Limitations
-This analysis has several limitations that should be considered when studying the findings.
+There are some limitations of this analysis that should be considered them when studying the findings.
 
-First, the dataset only has three user attributes (landing page, conversion results, and country). This limits the ability to do more detailed user segmentation analysis. Other variables, such as device type, traffic source, or customer status (new or returning users), can provide deeper insights into user behavior.
+First, there is only have three user attributes in the dataset (landing page, conversion result and country). So, I cannot do more detailed user segmentation analysis. We can get more insights about user behavior by considering other variables, such as device type, traffic source, or customer status (new/returning users).
 
-Second, although the dataset includes a time field, it does not have a complete timestamp of the experiment. Therefore, it is difficult to assess time effects, such as whether the new landing page performed differently during the experiment.
+Second, the dataset includes a time field but it does not have a complete timestamp for the experiment. So, it is hard to evaluate time effects, such as whether the new landing page has a different performance during the experiment.
 
-Finally, this experiment only evaluated a single version of the redesigned landing page. In conclusion, future research can compare multiple designs to determine which design elements contributed most effectively to improving conversion rates.
+Finally, this experiment only tested one version of the redesigned landing page. So, in conclusion, future research can compare multiple designs to see which design elements work best to improve the conversion rate.
 
 ## 6. Conclusion
-Based on the experimental results, the new landing page should not be deployed across the website. There is an observed decrease in conversion rate, and there is also a lack of statistical significance. Therefore, this shows that the redesign does not currently provide sufficient business value to justify the implementation cost. Instead, the company must retain the old landing page. At the same time, we should continue to optimize and validate new design variations through additional A/B testing.
+According to the experimental result, we should not deploy the new landing page on the website. We observed a decrease in the conversion rate. Also, we do not have statistical significance. So, this means that the redesign does not have enough business value at this moment to justify the implementation cost. The company have to keep the old landing page. Meanwhile, we should keep optimizing and validating new design variations with more A/B tests.
