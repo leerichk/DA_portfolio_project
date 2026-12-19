@@ -12,4 +12,4 @@ Based on the findings, Kwun Tong is recommended as the preferred expansion locat
 Although this study did not include other factors such as rental costs, demographics, and foot traffic, the findings provide a data-driven basis for assessing market opportunities and mitigating expansion risks.
 
 
-[View Full Analysis Report](./report.md)
+[View Full Analysis Report](./Report.md)
