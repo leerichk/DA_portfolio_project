@@ -1,36 +1,36 @@
 # 1. Problem Definition
 ## 1.1 Background
-A mid-sized restaurant group plans to expand by opening a new Japanese restaurant in Kowloon. Due to budget constraints, the company can only invest in one new location at this stage. 
+A mid-sized restaurant group is considering expansion by opening a new Japanese restaurant in Kowloon. However, due to financial limitations, the company can only afford to open one new restaurant for now.
 
-Management is currently divided on two key strategic decisions:
-1. Which district in Kowloon offers the best opportunity for a new Japanese restaurant?
-2. What pricing strategy should be adopted to maximize business performance?
+Management is debating two important strategic questions:
+1. What is the most suitable district in Kowloon for opening a new Japanese restaurant?
+2. What pricing strategy should be adopted to optimize business performance?
 
-While prime districts such as Mong Kok and Tsim Sha Tsui attract high customer traffic, they are also characterized by intense competition and high rental costs. On the other hand, less popular districts may offer lower operating costs but could suffer from insufficient customer demand. To reduce investment risk, management requires data-driven insights rather than relying solely on intuition or market trends.
+Although popular districts like Mong Kok and Tsim Sha Tsui have high customer traffic, they are also highly competitive and expensive in terms of rental. Conversely, less popular districts may have lower costs, but they might lack sufficient customer demand. In order to minimize investment risks, the management team needs data-based insights instead of just relying on intuition or market trends.
 
 ## 1.2 Business Question
-**What is the optimal location and pricing strategy for opening a new Japanese restaurant in Kowloon?**
+**What is the optimal location and pricing strategy for a new Japanese restaurant in Kowloon?**
 
-To answer the main business question, the analysis will investigate the following:
+In order to address the primary business question, I will explore the following aspects:
 
 ### **Location Analysis**
-- Which Kowloon districts have the highest concentration of Japanese restaurants?
-- How does the density of restaurants differ in different areas?
-- Do districts with high competition necessarily bring better market opportunities?
+- What are the districts in Kowloon with the highest number of Japanese restaurants?
+- How does the restaurant density vary across different areas?
+- Does a high level of competition in a district necessarily mean better market opportunities?
 
 ### **Pricing Analysis**
-- What is the general price range for Japanese restaurants in Kowloon?
-- Is there a relationship between pricing level and restaurant popularity or customer ratings?
+- What is the typical price range for Japanese restaurants in Kowloon?
+- Is there a relationship between the pricing level and the popularity or customer ratings of the restaurants?
 
 ## 1.3 Goal
-The goal of this analysis is to identify data-supported recommendations regarding:
-1. The most suitable district in Kowloon for a new Japanese restaurant.
-2. The most suitable pricing strategy for market entry.
-3. Potential market gaps that can provide a competitive advantage.
+The objective of this analysis is to derive data-based recommendations on:
+1. The optimal district in Kowloon for opening a new Japanese restaurant.
+2. The optimal pricing strategy for market entry.
+3. Market gaps that could offer a competitive advantage.
 
 # 2. Data Collection and Organization
 ## 2.1 Data Collection
-To support the location and pricing analysis, restaurant data was collected directly from the Google Places API instead of relying on static datasets obtained from public repositories. This approach was chosen to ensure that the analysis reflects the latest market conditions and customer opinions available at the time of data collection. The Google Places API provides real-time business information, including restaurant names, ratings, review counts, locations, and other attributes that are relevant for market analysis.
+For the purpose of location and pricing analysis, I have collected restaurant data directly from the Google Places API, rather than using static data from public data repositories. This decision was made to ensure that the analysis is based on the most current market and customer opinions at the time of data collection. The Google Places API offers real-time business data, including restaurant names, ratings, number of reviews, locations, and other relevant data for market analysis.
 
 ## 2.2 Data Source
 **Source:** Google Places API (Nearby Search)API  
@@ -54,17 +54,17 @@ Due to time and API quota constraints, the study focused on four representative 
 A total of 177 Japanese restaurants were identified across the selected Kowloon districts. The collected data was exported into a CSV file for further cleaning, transformation and analysis.
 
 ## 2.5 Data Reliability
-The Google Places API was chosen because it is one of the most widely used location intelligence platforms and aggregates information from business owners, Google Maps users, and customer reviews.
+I have selected the Google Places API as the data source. It is one of the most widely used location intelligence platforms, collecting data from business owners, Google Maps users, and customer reviews.
 
 Advantages of this data source include:
 - Frequently updated business information
 - Large volume of user-generated reviews
-- Broad geographic coverage
-- Consistent data structure suitable for analysis
+- Wide geographic coverage
+- Standardized data structure for analysis
 
 However, several limitations should be acknowledged:
 - Ratings may be influenced by self-selection bias, as customers with strong opinions are more likely to leave reviews.
-- Some restaurants may have a limited number of reviews, reducing the reliability of their ratings.
+- Some restaurants may have a limited number of reviews, which could affect the reliability of their ratings.
 - Nearby Search results depend on the search radius and scanning locations, and may not cover all Japanese restaurants operating in Kowloon.
 - Rental costs, revenue, and foot traffic data are not available through the API and therefore cannot be directly analyzed.
 
@@ -114,7 +114,7 @@ To improve readability and business interpretation, numerical pricing levels pro
 This transformation makes pricing segments easier to interpret during exploratory and business analyses.
 
 ## 3.3 Distribution Assessment
-Descriptive statistics showed that restaurant ratings ranged from 2.6 to 5.0, which is consistent with typical customer review behavior on Google Maps. The Reviews_Count variable exhibited a highly right-skewed distribution, with a small number of well-known restaurants receiving thousands of reviews while many smaller restaurants received relatively few reviews. Although the distribution was uneven, it reflects real market conditions rather than data quality problems. Therefore, no outlier removal was performed.
+I found that the restaurant rating distribution is between 2.6 and 5.0 through descriptive statistics. This is consistent with the general behavior of customers when leaving reviews on Google Maps. I observed that the distribution of the Reviews_Count variable is highly right-skewed. There are a few well-known restaurants with thousands of reviews, while many small restaurants have a relatively low number of reviews. Although the distribution is not uniform, it is a reflection of the real market situation, not a data quality issue. Therefore, no outlier removal was performed.
 
 ## 3.4 Final Dataset
 After cleaning and transformation:
@@ -136,14 +136,13 @@ The first objective was to understand the level of market saturation across the 
 | Sham Shui Po | 10 | 3.97 | 777 |
 
 ### 4.1.1 Key Findings
-- Kwun Tong and Mong Kok have the largest number of Japanese restaurants, indicating that the market is highly developed and competitive.
-- Mong Kok has the highest total number of reviews, showing strong customer engagement.
-- Tsim Sha Tsui has the highest average rating (4.35), showing that although there are fewer restaurants than in Kwun Tong and Mong Kok, customer satisfaction is generally higher.
-- Sham Shui Po contained significantly fewer Japanese restaurants and generated substantially lower review activity.
+- The number of Japanese restaurants is highest in Kwun Tong and Mong Kok. This suggests that the market is very developed and competitive.
+- The total number of reviews is highest in Mong Kok. This suggests that there is a high level of customer engagement.
+- The average rating is highest in Tsim Sha Tsui (4.35). This suggests that although the number of restaurants is lower than in Kwun Tong and Mong Kok, customer satisfaction is generally higher.
+- The number of Japanese restaurants is much lower in Sham Shui Po, and the number of reviews is much lower.
 
 ### 4.1.2 Business Implications
-The results suggest that Mong Kok and Kwun Tong are highly saturated markets with a large number of competitors. In comparison, Sham Shui Po appears relatively underdeveloped, although lower review activity may indicate weaker customer engagement. Tsim Sha Tsui presents an interesting balance between customer satisfaction and market size, deserving further investigation.
-
+The results indicate that the market is very saturated in Mong Kok and Kwun Tong with many competitors. In contrast, Sham Shui Po appears to be relatively underdeveloped. However, the low number of reviews may suggest low customer engagement. Tsim Sha Tsui is an interesting case where customer satisfaction is high, but the market size is not as large. It is worth further exploration.
 
 ## 4.2 Relationship Between Pricing and Customer Satisfaction
 To evaluate whether pricing strategy influences customer perception, restaurants with available pricing information were grouped by price category.
@@ -309,50 +308,50 @@ The dashboards reveal three major patterns:
 These findings provide the foundation for the final business recommendations regarding location selection and pricing strategy.
 
 # 6. Business Recommendations
-Based on the market analysis, competitor assessment, and pricing evaluation, the recommended district for expansion is **Kwun Tong**, with a **medium-price ($$) positioning strategy**.
+After analyzing the market, evaluating competitors, and assessing pricing, I recommend opening a new restaurant in **Kwun Tong** with a **medium-price ($$)** positioning strategy.
 
-### Recommendation 1: Open the New Restaurant in Kwun Tong
-The analysis suggests that Kwun Tong offers the most balanced opportunity among the four districts studied. Several factors support this recommendation:
-- Kwun Tong contains the largest Japanese restaurant market, with 61 restaurants identified.
-- The district demonstrates strong customer demand, generating nearly 15,000 total reviews.
-- Despite having the highest restaurant count, only three strong competitors were identified, resulting in a lower concentration of high-performing competitors compared to Mong Kok.
-- Competitive pressure in Kwun Tong appears less than in Tsim Sha Tsui, but the market size remains substantial.
+### Recommendation 1: Open the new restaurant in Kwun Tong
+The analysis indicates that Kwun Tong is the most balanced option among the four districts. Here are some reasons for this recommendation:
+- The largest Japanese restaurant market is in Kwun Tong, with 61 restaurants found.
+- There is strong customer demand in Kwun Tong, with nearly 15,000 total reviews.
+- Although the number of restaurants is the highest, only three strong competitors were found. This means that the concentration of strong competitors is lower than in Mong Kok.
+- The competitive pressure in Kwun Tong seems lower than in Tsim Sha Tsui, but the market size is still large.
 
-This combination suggests that Kwun Tong may provide sufficient customer demand while reducing direct competition with market leaders.
+This combination of factors suggests that there is enough customer demand in Kwun Tong, and there is less direct competition with market leaders.
 
 ### Recommendation 2: Adopt a Medium-Price ($$) Positioning Strategy
-Pricing analysis indicates that the medium-price segment remains the dominant pricing strategy across Kowloon. Key findings include:
-- Most restaurants in Mong Kok and Kwun Tong operate within the medium-price segment.
-- Customer reviews for medium-price restaurants are generally positive.
-- Customer engagement remains strong at this price point.
-- Premium-priced restaurants are mainly concentrated in Tsim Sha Tsui, indicating that customer willingness to pay higher prices may be location-dependent.
+Pricing analysis shows that the medium-price strategy is still the most popular pricing strategy in Kowloon. Here are some key findings:
+- In Mong Kok and Kwun Tong, most restaurants are in the medium-price segment.
+- The customer reviews for medium-price restaurants are generally positive.
+- Customer engagement is still high at this price level.
+- Premium-priced restaurants are mainly located in Tsim Sha Tsui. This suggests that customer willingness to pay a higher price may depend on the location.
 
-For a new market entrant with limited expansion funds, a medium-price positioning strategy may offer the best balance between customer accessibility and profitability potential.
+For a new market entrant with limited funds for expansion, a medium-price positioning strategy may be the best option to balance customer accessibility and potential profitability.
 
-### Recommendation 3: Prioritize Customer Satisfaction
-The analysis also suggests that competing solely on price is unlikely to provide a sustainable advantage. Many highly rated restaurants achieve strong customer engagement even though charging medium or premium prices. Therefore, management should focus on:
+### Recommendation 3: Focus on Customer Satisfaction
+The analysis also indicates that it is unlikely to gain a competitive advantage by focusing on price alone. Many highly rated restaurants can achieve high customer engagement even if they charge medium or premium prices. So, management should focus on:
 - Food quality and consistency
 - Service quality
 - Specialty menus
 - Brand positioning
 - Customer experience
 
-These factors are likely to contribute more significantly to long-term success than aggressive discounting.
+These factors are likely to have a greater impact on long-term success than aggressive discounting.
 
 # 7. Limitations
-Several limitations should be considered when interpreting the findings.
+There are several limitations to consider when interpreting the results.
 
 ### 7.1 Limited Price Information
-Only 41 out of 176 restaurants (23.3%) provided price information. Therefore, pricing insights should be considered a directional indicator, not a definitive conclusion.
+Only 41 out of 176 restaurants (23.3%) provided price information. Therefore, the insights on pricing should be viewed as a directional indicator, not a definitive conclusion.
 
-### 7.2 Lack of Rental Cost Data
-The analysis focused on market demand and competition but did not include rental expenses. Since rental costs can vary significantly between districts, including commercial rental data would be helpful for future site selection decisions.
+### 7.2 No Rental Cost Data
+The analysis focused on market demand and competition but did not include rental expenses. The rental cost can be very different in different districts. It would be helpful to include commercial rental data for future site selection decisions.
 
 ### 7.3 Customer Reviews as a Substitute Indicator of Demand
-Review counts were used as an indicator of customer engagement and popularity. However, review activity may not fully reflect actual sales performance or profitability.
+Review counts were used as an indicator of customer engagement and popularity. However, the activity of customer reviews may not fully reflect the actual sales or profitability.
 
 ### 7.4 Limited Geographic Coverage
-The study focused on four selected districts in Kowloon and may not represent the entire Japanese restaurant market in Hong Kong.
+The study focused on four selected districts in Kowloon. It may not be representative of the whole Japanese restaurant market in Hong Kong.
 
-# Final Conclusion
-The analysis indicates that **Kwun Tong represents the most attractive expansion opportunity among the districts examined**, offering a large customer base while facing relatively lower competitive pressure from existing high-performing restaurants. Given current market conditions, a **medium-price ($$) Japanese restaurant positioning strategy** is recommended. This strategy aligns with current consumer preferences while minimizing the risks associated with entering highly competitive premium markets. Although additional factors such as rental costs and demographic information should be considered before making a final investment decision, the findings provide a data-driven foundation for management's expansion planning.
+# Conclusion
+The analysis suggests that **Kwun Tong is the most attractive expansion opportunity among the districts**. It has a large customer base, but the competitive pressure from existing strong restaurants is relatively low. I recommend a **medium-price ($$) Japanese restaurant positioning strategy** based on the current market situation. This strategy matches the current consumer preference and reduces the risk of entering a highly competitive premium market. While there are other factors to consider, such as rental costs and demographic information, before making the final investment decision, this findings provide a data-driven foundation for management's expansion planning.
